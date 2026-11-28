@@ -1,0 +1,3597 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="每日健腦小遊戲" />
+  <title>每日健腦小遊戲 — 媽媽的記憶與思維訓練</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FBF7F0;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F2ECE1;
+      --ink-main: #232A26;
+      --ink-muted: #55605A;
+      --sage: #3E6B52;
+      --sage-dark: #2C503C;
+      --sage-light: #E7F0EB;
+      --amber: #C97A2B;
+      --amber-light: #FDF2E6;
+      --blue: #2F648E;
+      --blue-light: #E8F1F8;
+      --plum: #6B4E8A;
+      --plum-light: #F1ECF7;
+      --rose: #9E475A;
+      --rose-light: #FAECEF;
+      --teal: #286F6B;
+      --teal-light: #E5F3F2;
+      --indigo: #3B5998;
+      --indigo-light: #EBF0FA;
+      --border: #DDD4C5;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --shadow-sm: 0 4px 14px rgba(35, 42, 38, 0.06);
+      --shadow-md: 0 10px 26px rgba(35, 42, 38, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-cream);
+      color: var(--ink-main);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
+      font-size: 22px;
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 22px 48px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      background: var(--sage);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 36px;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: var(--ink-main);
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 18px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .btn {
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 21px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 62px;
+      padding: 12px 24px;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--sage-dark);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--ink-main);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-soft);
+    }
+
+    .btn-warm {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .btn-warm:hover:not(:disabled) {
+      background: #AD651E;
+    }
+
+    .btn-hint {
+      background: var(--amber-light);
+      color: #8F5212;
+      border-color: #E8C08E;
+    }
+
+    .difficulty-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      flex-wrap: wrap;
+    }
+
+    .difficulty-label {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .difficulty-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .diff-btn {
+      min-height: 54px;
+      padding: 10px 24px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .diff-btn.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .hub-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      font-family: inherit;
+      color: var(--ink-main);
+    }
+
+    .hub-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--sage);
+    }
+
+    .hub-card:active {
+      transform: scale(0.985);
+    }
+
+    .hub-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hub-icon {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 48px;
+      flex-shrink: 0;
+    }
+
+    .icon-memory { background: var(--sage-light); }
+    .icon-maze { background: var(--blue-light); }
+    .icon-sort { background: var(--amber-light); }
+    .icon-sudoku { background: var(--plum-light); }
+    .icon-sequence { background: var(--rose-light); }
+    .icon-dots { background: var(--teal-light); }
+    .icon-spot { background: #FFF4D8; }
+    .icon-ot { background: var(--indigo-light); }
+
+    .hub-tag {
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--ink-muted);
+    }
+
+    .hub-card-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 900;
+    }
+
+    .hub-card-desc {
+      margin: 0;
+      font-size: 19px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .game-panel {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .game-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .game-title {
+      margin: 0 0 6px;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .game-instruction {
+      margin: 0;
+      font-size: 20px;
+      color: var(--ink-muted);
+    }
+
+    .status-pill {
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      font-weight: 700;
+      font-size: 19px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .encouragement-banner {
+      background: var(--bg-soft);
+      border-left: 6px solid var(--sage);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 20px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .encouragement-banner.celebrate {
+      background: var(--sage-light);
+      border-left-color: var(--sage);
+      color: var(--sage-dark);
+    }
+
+    .encouragement-banner.gentle {
+      background: var(--amber-light);
+      border-left-color: var(--amber);
+      color: #7E460E;
+    }
+
+    .game-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* 第 1 款：配對記憶卡（圖案再放大 50%：62px -> 93px） */
+    .memory-grid {
+      display: grid;
+      gap: 16px;
+      margin: 0 auto;
+      max-width: 860px;
+    }
+
+    .memory-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .memory-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .memory-card {
+      aspect-ratio: 1 / 1.12;
+      min-height: 176px;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--border);
+      background: var(--sage);
+      color: #FFFFFF;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .memory-card:active { transform: scale(0.96); }
+    .memory-card .card-back-mark { font-size: 56px; font-weight: 900; }
+    .memory-card .card-emoji { font-size: 93px; line-height: 1.06; }
+    .memory-card .card-label { font-size: 22px; font-weight: 900; color: var(--ink-main); }
+
+    .memory-card.revealed,
+    .memory-card.matched {
+      background: var(--bg-card);
+      border-color: var(--sage);
+      color: var(--ink-main);
+    }
+
+    .memory-card.matched {
+      background: var(--sage-light);
+      border-color: #4E8A69;
+    }
+
+    /* 第 2 款：手指迷宮 */
+    .maze-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #mazeCanvas {
+      width: 100%;
+      max-width: 540px;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--border);
+      background: #FFFDF9;
+      touch-action: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .maze-legend {
+      display: flex;
+      gap: 20px;
+      font-size: 19px;
+      color: var(--ink-muted);
+      font-weight: 700;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* 第 3 款：圖案分類與辨別 */
+    .sort-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .sort-item-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-soft);
+      border: 3px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      text-align: center;
+    }
+
+    .sort-item-emoji {
+      font-size: 108px;
+      line-height: 1.12;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .sort-item-name {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink-main);
+    }
+
+    .sort-choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .sort-choices.three-cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 860px;
+    }
+
+    .choice-btn {
+      min-height: 88px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 24px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .choice-btn:hover { border-color: var(--sage); background: var(--sage-light); }
+    .choice-btn:active { transform: scale(0.97); }
+    .choice-btn.correct { background: var(--sage-light); border-color: var(--sage); color: var(--sage-dark); }
+    .choice-btn.wrong { background: var(--amber-light); border-color: var(--amber); color: #8A4B0C; }
+
+    .odd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .odd-card {
+      min-height: 176px;
+      padding: 20px 14px;
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .odd-card:hover { border-color: var(--amber); background: var(--amber-light); }
+    .odd-card:active { transform: scale(0.97); }
+    .odd-card .odd-emoji { font-size: 78px; line-height: 1.08; }
+    .odd-card .odd-name { font-size: 25px; font-weight: 900; }
+    .odd-card.correct { background: var(--sage-light); border-color: var(--sage); color: var(--sage-dark); }
+    .odd-card.wrong { background: var(--amber-light); border-color: var(--amber); color: #8A4B0C; }
+
+    /* 第 4 款：4×4 迷你數獨 */
+    .sudoku-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .sudoku-rule-note {
+      background: var(--plum-light);
+      color: #483063;
+      border: 2px solid #D4C5E6;
+      border-radius: var(--radius-sm);
+      padding: 12px 18px;
+      font-size: 19px;
+      font-weight: 700;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .sudoku-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 1 / 1;
+      border: 4px solid var(--ink-main);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sudoku-cell {
+      border: 1.5px solid #9BA39E;
+      background: #FFFFFF;
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 36px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .sudoku-cell.border-right-thick { border-right: 4px solid var(--ink-main); }
+    .sudoku-cell.border-bottom-thick { border-bottom: 4px solid var(--ink-main); }
+    .sudoku-cell.given { background: #E7E3DC; color: var(--ink-main); cursor: default; }
+    .sudoku-cell.peer { background: #F6F2FA; }
+    .sudoku-cell.given.peer { background: #DCD5E4; }
+    .sudoku-cell.selected { background: #DDD0F0; box-shadow: inset 0 0 0 3px var(--plum); }
+    .sudoku-cell.conflict { background: var(--amber-light); color: #9C4A08; box-shadow: inset 0 0 0 3px var(--amber); }
+    .sudoku-cell.solved-flash { background: var(--sage-light); color: var(--sage-dark); }
+
+    .sudoku-keypad {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .num-btn {
+      min-height: 68px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 28px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .num-btn:hover { border-color: var(--plum); background: var(--plum-light); }
+    .num-btn:active { transform: scale(0.96); }
+    .num-btn.clear-btn { font-size: 20px; background: var(--bg-soft); color: var(--ink-muted); }
+
+    /* 第 5 款：依序亮燈記憶（特大圖案版） */
+    .sequence-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .sequence-progress {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--rose);
+      background: var(--rose-light);
+      padding: 8px 20px;
+      border-radius: 999px;
+    }
+
+    .sequence-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      width: 100%;
+      max-width: 660px;
+    }
+
+    .seq-pad {
+      min-height: 206px;
+      border-radius: var(--radius-lg);
+      border: 4px solid var(--border);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, filter 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .seq-pad:active:not(:disabled) { transform: scale(0.96); }
+    .seq-pad:disabled { cursor: default; }
+
+    .seq-pad.pad-0 { background: #FDF1EE; border-color: #E7B7AC; color: #8A3828; }
+    .seq-pad.pad-1 { background: #EDF6F0; border-color: #A8D4B8; color: #25613D; }
+    .seq-pad.pad-2 { background: #EDF4FC; border-color: #AECBE8; color: #245685; }
+    .seq-pad.pad-3 { background: #FCF5E8; border-color: #E6CA93; color: #855A14; }
+
+    .seq-pad.lit {
+      transform: scale(1.03);
+      filter: brightness(0.96);
+      box-shadow: 0 0 0 6px rgba(62, 107, 82, 0.28), var(--shadow-md);
+      border-color: var(--ink-main);
+    }
+
+    .seq-pad.pad-0.lit { background: #F5B8A8; }
+    .seq-pad.pad-1.lit { background: #A7DFBC; }
+    .seq-pad.pad-2.lit { background: #A9CFF5; }
+    .seq-pad.pad-3.lit { background: #F5D593; }
+
+    .seq-pad .seq-emoji {
+      font-size: 98px;
+      line-height: 1.04;
+    }
+
+    .seq-pad .seq-label {
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    /* 第 6 款：數字連線 */
+    .dots-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    #dotsCanvas {
+      width: 100%;
+      max-width: 580px;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--border);
+      background: #FFFDF9;
+      touch-action: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dots-reveal-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--teal-light);
+      border: 2px solid #96C8C4;
+      color: var(--teal);
+      border-radius: var(--radius-md);
+      padding: 14px 24px;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .dots-reveal-card .reveal-emoji {
+      font-size: 64px;
+      line-height: 1;
+    }
+
+    /* 第 7 款：看圖找不同 */
+    .spot-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .spot-boards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+    }
+
+    .spot-panel {
+      background: var(--bg-soft);
+      border: 3px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .spot-panel-title {
+      text-align: center;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink-muted);
+    }
+
+    .spot-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .spot-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .spot-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .spot-cell {
+      min-height: 132px;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .spot-cell:active { transform: scale(0.96); }
+    .spot-cell .spot-emoji { font-size: 64px; line-height: 1.08; }
+    .spot-cell .spot-name { font-size: 18px; font-weight: 700; }
+
+    .spot-cell.found {
+      background: var(--sage-light);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+    }
+
+    .spot-cell.missed-flash {
+      background: var(--amber-light);
+      border-color: var(--amber);
+      color: #8A4B0C;
+    }
+
+    /* 第 8 款：五關記憶與對位挑戰（食物圖案再放大 50%） */
+    .ot-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ot-stepper {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ot-step-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--ink-muted);
+      border: 2px solid var(--border);
+    }
+
+    .ot-step-pill.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .ot-step-pill.done {
+      background: var(--sage-light);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+    }
+
+    .ot-phone-display {
+      background: var(--indigo-light);
+      border: 3px solid #B5C7EB;
+      border-radius: var(--radius-lg);
+      padding: 24px 36px;
+      text-align: center;
+      min-width: 300px;
+    }
+
+    .ot-phone-digits {
+      font-size: 60px;
+      font-weight: 900;
+      letter-spacing: 16px;
+      color: var(--indigo);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ot-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .ot-key-btn {
+      min-height: 76px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 32px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ot-key-btn:active { transform: scale(0.96); background: var(--indigo-light); }
+
+    .ot-memorize-strip {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: var(--bg-soft);
+      border: 3px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      width: 100%;
+      max-width: 860px;
+    }
+
+    .ot-mem-item {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 24px;
+      min-width: 186px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ot-mem-item .ot-emoji { font-size: 105px; display: block; line-height: 1.06; }
+    .ot-mem-item .ot-label { font-size: 24px; font-weight: 900; margin-top: 8px; }
+
+    .ot-recall-grid {
+      display: grid;
+      gap: 14px;
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .ot-recall-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ot-recall-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .ot-recall-card {
+      min-height: 168px;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .ot-recall-card .ot-emoji { font-size: 90px; line-height: 1.06; }
+    .ot-recall-card .ot-label { font-size: 20px; font-weight: 900; }
+
+    .ot-recall-card.picked {
+      background: var(--sage-light);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+    }
+
+    .ot-recall-card.wrong-pick {
+      background: var(--amber-light);
+      border-color: var(--amber);
+      color: #8A4B0C;
+    }
+
+    .ot-copy-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      width: 100%;
+    }
+
+    .ot-copy-box {
+      background: var(--bg-soft);
+      border: 3px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ot-copy-heading {
+      text-align: center;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink-main);
+    }
+
+    .ot-suit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ot-suit-cell {
+      aspect-ratio: 1 / 1;
+      min-height: 86px;
+      border-radius: var(--radius-sm);
+      border: 2.5px solid #B8B0A2;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 52px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .ot-suit-cell.editable {
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .ot-suit-cell.editable:active {
+      transform: scale(0.95);
+    }
+
+    .ot-suit-cell.heart {
+      color: #C92A37;
+      background: #FFF5F6;
+      border-color: #EFA8AF;
+    }
+
+    .ot-suit-cell.spade {
+      color: #1F2623;
+      background: #F3F5F4;
+      border-color: #B4BDB8;
+    }
+
+    .ot-suit-cell.empty {
+      color: #B5ADA0;
+      background: #FFFFFF;
+    }
+
+    .ot-suit-legend {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 780px) {
+      .spot-boards,
+      .ot-copy-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      html, body { font-size: 20px; }
+      .hub-grid { grid-template-columns: 1fr; }
+      .sort-choices.three-cols { grid-template-columns: 1fr; }
+      .brand-title { font-size: 26px; }
+      .memory-card { min-height: 142px; }
+      .memory-card .card-emoji { font-size: 75px; }
+      .sort-item-emoji { font-size: 88px; }
+      .odd-card .odd-emoji { font-size: 64px; }
+      .sudoku-cell { font-size: 30px; }
+      .seq-pad { min-height: 166px; }
+      .seq-pad .seq-emoji { font-size: 78px; }
+      .spot-cell .spot-emoji { font-size: 52px; }
+      .ot-mem-item { min-width: 150px; }
+      .ot-mem-item .ot-emoji { font-size: 84px; }
+      .ot-recall-card { min-height: 138px; }
+      .ot-recall-card .ot-emoji { font-size: 72px; }
+      .ot-suit-cell { font-size: 44px; min-height: 76px; }
+      .ot-phone-digits { font-size: 48px; letter-spacing: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-block">
+        <div class="brand-badge" aria-hidden="true">🌿</div>
+        <div>
+          <h1 class="brand-title">每日健腦小遊戲</h1>
+          <p class="brand-subtitle">慢慢玩、唔使趕，每日動動腦筋最精神</p>
+        </div>
+      </div>
+      <button id="homeBtn" class="btn btn-secondary hidden" type="button" onclick="showHome()">
+        🏠 返回主選單
+      </button>
+    </header>
+
+    <section class="difficulty-bar" aria-label="選擇難度">
+      <div class="difficulty-label">
+        <span>🎯 目前難度：</span>
+        <span id="currentDiffSummary">初級（最輕鬆）</span>
+      </div>
+      <div class="difficulty-pills" role="group" aria-label="難度等級">
+        <button class="diff-btn active" data-diff="easy" type="button" onclick="setDifficulty('easy')">初級</button>
+        <button class="diff-btn" data-diff="medium" type="button" onclick="setDifficulty('medium')">中級</button>
+        <button class="diff-btn" data-diff="hard" type="button" onclick="setDifficulty('hard')">高級</button>
+      </div>
+    </section>
+
+    <main id="hubView" class="hub-grid">
+      <button class="hub-card" type="button" onclick="openGame('memory')">
+        <div class="hub-card-top">
+          <div class="hub-icon icon-memory" aria-hidden="true">🃏</div>
+          <span class="hub-tag">短期記憶</span>
+        </div>
+        <h2 class="hub-card-title">配對記憶卡</h2>
+        <p class="hub-card-desc">每次翻開兩張牌，記住位置並搵出相同嘅一對，清晒所有牌就完成。</p>
+      </button>
+
+      <button class="hub-card" type="button" onclick="openGame('maze')">
+        <div class="hub-card-top">
+          <div class="hub-icon icon-maze" aria-hidden="true">🧭</div>
+          <span class="hub-tag">空間規劃</span>
+        </div>
+        <h2 class="hub-card-title">手指迷宮</h2>
+        <p class="hub-card-desc">用手指或觸控筆由「起點」慢慢行去「終點」，每次都會生成新路線。</p>
+      </button>
+
+      <button class="hub-card" type="button" onclick="openGame('sort')">
+        <div class="hub-card-top">
+          <div class="hub-icon icon-sort" aria-hidden="true">🧺</div>
+          <span class="hub-tag">觀察歸類</span>
+        </div>
+        <h2 class="hub-card-title">圖案分類與辨別</h2>
+        <p class="hub-card-desc">認識日常物品並分入啱嘅類別，高級仲可以搵出邊一個圖案唔同類。</p>
+      </button>
+
+      <button class="hub-card" type="button" onclick="openGame('sudoku')">
+        <div class="hub-card-top">
+          <div class="hub-icon icon-sudoku" aria-hidden="true">🔢</div>
+          <span class="hub-tag">邏輯推理</span>
+        </div>
+        <h2 class="hub-card-title">4×4 迷你數獨</h2>
+        <p class="hub-card-desc">填入 1 至 4，令每橫行、每直行同每個粗線小方格入面嘅數字都唔重複。</p>
+      </button>
+
+      <button class="hub-card" type="button" onclick="openGame('sequence')">
+        <div class="hub-card-top">
+          <div class="hub-icon icon-sequence" aria-hidden="true">✨</div>
+          <span class="hub-tag">次序記憶</span>
+        </div>
+        <h2 class="hub-card-title">依序亮燈記憶</h2>
+        <p class="hub-card-desc">留心睇清楚大圖案逐一亮起嘅先後次序，之後跟住撳返出嚟。</p>
+      </button>
+
+      <button class="hub-card" type="button" onclick="openGame('dots')">
+        <div class="hub-card-top">
+          <div class="hub-icon icon-dots" aria-hidden="true">🔗</div>
+          <span class="hub-tag">專注連線</span>
+        </div>
+        <h2 class="hub-card-title">數字連線</h2>
+        <p class="hub-card-desc">由數字 1 開始按次序連起一條線，完成後就會揭曉一個驚喜圖案。</p>
+      </button>
+
+      <button class="hub-card" type="button" onclick="openGame('spot')">
+        <div class="hub-card-top">
+          <div class="hub-icon icon-spot" aria-hidden="true">🔎</div>
+          <span class="hub-tag">細心觀察</span>
+        </div>
+        <h2 class="hub-card-title">看圖找不同</h2>
+        <p class="hub-card-desc">對比左、右兩組圖案，搵出有唔同之處嘅位置，輕鬆又唔使趕。</p>
+      </button>
+
+      <button class="hub-card" type="button" onclick="openGame('ot')">
+        <div class="hub-card-top">
+          <div class="hub-icon icon-ot" aria-hidden="true">🧠</div>
+          <span class="hub-tag">綜合記憶</span>
+        </div>
+        <h2 class="hub-card-title">五關記憶與對位挑戰</h2>
+        <p class="hub-card-desc">記電話數字、認食物再揀格，最後喺 16 格複製紅心同葵扇花色。</p>
+      </button>
+    </main>
+
+    <section id="gameView" class="game-panel hidden" aria-live="polite">
+      <div class="game-header">
+        <div>
+          <h2 id="gameTitle" class="game-title"></h2>
+          <p id="gameInstruction" class="game-instruction"></p>
+        </div>
+        <div id="gameStatusPill" class="status-pill"></div>
+      </div>
+
+      <div id="encouragementBox" class="encouragement-banner">
+        準備好就可以慢慢開始啦！
+      </div>
+
+      <div id="gameBody"></div>
+
+      <div id="gameActions" class="game-actions"></div>
+    </section>
+  </div>
+
+  <script>
+    const GAME_CONFIG = {
+      cardFlipBackDelayMs: 1550,
+      difficultyMeta: {
+        easy: { label: '初級', summary: '初級（最輕鬆）' },
+        medium: { label: '中級', summary: '中級（適中挑戰）' },
+        hard: { label: '高級', summary: '高級（進階動腦）' }
+      },
+      categories: {
+        dimsum: { label: '茶樓點心與美食' },
+        produce: { label: '生果與蔬菜' },
+        home: { label: '家居與日常用品' },
+        clothing: { label: '衣物與配飾' },
+        nature: { label: '動物與大自然' },
+        transport: { label: '交通工具' },
+        weatherFest: { label: '天氣與節慶' },
+        hobby: { label: '興趣與樂器' }
+      },
+      foodItems: [
+        { id: 'f_shrimp', emoji: '🥟', name: '蝦餃' },
+        { id: 'f_tart', emoji: '🥧', name: '蛋撻' },
+        { id: 'f_noodle', emoji: '🍜', name: '雲吞麵' },
+        { id: 'f_tea', emoji: '🍵', name: '熱茶' },
+        { id: 'f_bento', emoji: '🍱', name: '飯盒' },
+        { id: 'f_bread', emoji: '🍞', name: '麵包' },
+        { id: 'f_croissant', emoji: '🥐', name: '牛角包' },
+        { id: 'f_egg', emoji: '🍳', name: '煎蛋' },
+        { id: 'f_soup', emoji: '🍲', name: '靚湯' },
+        { id: 'f_apple', emoji: '🍎', name: '蘋果' },
+        { id: 'f_banana', emoji: '🍌', name: '香蕉' },
+        { id: 'f_orange', emoji: '🍊', name: '柑／橙' },
+        { id: 'f_watermelon', emoji: '🍉', name: '西瓜' },
+        { id: 'f_grapes', emoji: '🍇', name: '提子' },
+        { id: 'f_strawberry', emoji: '🍓', name: '士多啤梨' },
+        { id: 'f_peach', emoji: '🍑', name: '水蜜桃' },
+        { id: 'f_corn', emoji: '🌽', name: '粟米' },
+        { id: 'f_cake', emoji: '🎂', name: '蛋糕' }
+      ],
+      items: [
+        { id: 'shrimp_dumpling', emoji: '🥟', name: '蝦餃', category: 'dimsum', group: '點心' },
+        { id: 'egg_tart', emoji: '🥧', name: '蛋撻', category: 'dimsum', group: '餅點' },
+        { id: 'noodles', emoji: '🍜', name: '雲吞麵', category: 'dimsum', group: '熟食' },
+        { id: 'tea_cup', emoji: '🍵', name: '熱茶', category: 'dimsum', group: '飲品' },
+        { id: 'bento', emoji: '🍱', name: '飯盒', category: 'dimsum', group: '熟食' },
+        { id: 'bread', emoji: '🍞', name: '麵包', category: 'dimsum', group: '餅點' },
+        { id: 'croissant', emoji: '🥐', name: '牛角包', category: 'dimsum', group: '餅點' },
+        { id: 'fried_egg', emoji: '🍳', name: '煎蛋', category: 'dimsum', group: '熟食' },
+        { id: 'soup_bowl', emoji: '🍲', name: '靚湯', category: 'dimsum', group: '熟食' },
+        { id: 'milk_glass', emoji: '🥛', name: '熱奶', category: 'dimsum', group: '飲品' },
+        { id: 'honey', emoji: '🍯', name: '蜜糖', category: 'dimsum', group: '調味' },
+        { id: 'ice_cream', emoji: '🍨', name: '雪糕', category: 'dimsum', group: '甜品' },
+
+        { id: 'apple', emoji: '🍎', name: '蘋果', category: 'produce', group: '生果' },
+        { id: 'banana', emoji: '🍌', name: '香蕉', category: 'produce', group: '生果' },
+        { id: 'orange', emoji: '🍊', name: '柑／橙', category: 'produce', group: '生果' },
+        { id: 'watermelon', emoji: '🍉', name: '西瓜', category: 'produce', group: '生果' },
+        { id: 'grapes', emoji: '🍇', name: '提子', category: 'produce', group: '生果' },
+        { id: 'strawberry', emoji: '🍓', name: '士多啤梨', category: 'produce', group: '生果' },
+        { id: 'peach', emoji: '🍑', name: '水蜜桃', category: 'produce', group: '生果' },
+        { id: 'pineapple', emoji: '🍍', name: '菠蘿', category: 'produce', group: '生果' },
+        { id: 'tomato', emoji: '🍅', name: '番茄', category: 'produce', group: '蔬菜' },
+        { id: 'corn', emoji: '🌽', name: '粟米', category: 'produce', group: '蔬菜' },
+        { id: 'carrot', emoji: '🥕', name: '甘筍', category: 'produce', group: '蔬菜' },
+        { id: 'broccoli', emoji: '🥦', name: '西蘭花', category: 'produce', group: '蔬菜' },
+
+        { id: 'key', emoji: '🔑', name: '鎖匙', category: 'home', group: '隨身物' },
+        { id: 'glasses', emoji: '👓', name: '眼鏡', category: 'home', group: '隨身物' },
+        { id: 'watch', emoji: '⌚', name: '手錶', category: 'home', group: '隨身物' },
+        { id: 'book', emoji: '📖', name: '書本', category: 'home', group: '書寫' },
+        { id: 'pencil', emoji: '✏️', name: '鉛筆', category: 'home', group: '書寫' },
+        { id: 'scissors', emoji: '✂️', name: '剪刀', category: 'home', group: '工具' },
+        { id: 'bulb', emoji: '💡', name: '燈泡', category: 'home', group: '家居' },
+        { id: 'bed', emoji: '🛏️', name: '睡床', category: 'home', group: '家居' },
+        { id: 'soap', emoji: '🧼', name: '番梘', category: 'home', group: '清潔' },
+        { id: 'toothbrush', emoji: '🪥', name: '牙刷', category: 'home', group: '清潔' },
+        { id: 'basket', emoji: '🧺', name: '竹籃', category: 'home', group: '家居' },
+        { id: 'clock', emoji: '⏰', name: '鬧鐘', category: 'home', group: '家居' },
+
+        { id: 'tshirt', emoji: '👕', name: '上衣', category: 'clothing', group: '衣服' },
+        { id: 'coat', emoji: '🧥', name: '外套', category: 'clothing', group: '衣服' },
+        { id: 'dress', emoji: '👗', name: '連身裙', category: 'clothing', group: '衣服' },
+        { id: 'hat', emoji: '👒', name: '太陽帽', category: 'clothing', group: '帽飾' },
+        { id: 'cap', emoji: '🧢', name: '鴨舌帽', category: 'clothing', group: '帽飾' },
+        { id: 'scarf', emoji: '🧣', name: '頸巾', category: 'clothing', group: '配飾' },
+        { id: 'gloves', emoji: '🧤', name: '手套', category: 'clothing', group: '配飾' },
+        { id: 'socks', emoji: '🧦', name: '襪子', category: 'clothing', group: '鞋襪' },
+        { id: 'shoe', emoji: '👟', name: '運動鞋', category: 'clothing', group: '鞋襪' },
+        { id: 'heel', emoji: '👠', name: '高跟鞋', category: 'clothing', group: '鞋襪' },
+        { id: 'handbag', emoji: '👜', name: '手袋', category: 'clothing', group: '配飾' },
+        { id: 'backpack', emoji: '🎒', name: '背囊', category: 'clothing', group: '配飾' },
+
+        { id: 'dog', emoji: '🐶', name: '小狗', category: 'nature', group: '動物' },
+        { id: 'cat', emoji: '🐱', name: '小貓', category: 'nature', group: '動物' },
+        { id: 'bird', emoji: '🐦', name: '小鳥', category: 'nature', group: '動物' },
+        { id: 'fish', emoji: '🐟', name: '小魚', category: 'nature', group: '動物' },
+        { id: 'turtle', emoji: '🐢', name: '烏龜', category: 'nature', group: '動物' },
+        { id: 'rabbit', emoji: '🐰', name: '白兔', category: 'nature', group: '動物' },
+        { id: 'butterfly', emoji: '🦋', name: '蝴蝶', category: 'nature', group: '動物' },
+        { id: 'bee', emoji: '🐝', name: '蜜蜂', category: 'nature', group: '動物' },
+        { id: 'flower', emoji: '🌸', name: '花朵', category: 'nature', group: '植物' },
+        { id: 'sunflower', emoji: '🌻', name: '太陽花', category: 'nature', group: '植物' },
+        { id: 'tree', emoji: '🌳', name: '大樹', category: 'nature', group: '植物' },
+        { id: 'leaf', emoji: '🍃', name: '樹葉', category: 'nature', group: '植物' },
+
+        { id: 'bus', emoji: '🚌', name: '巴士', category: 'transport', group: '陸路' },
+        { id: 'taxi', emoji: '🚕', name: '的士', category: 'transport', group: '陸路' },
+        { id: 'car', emoji: '🚗', name: '私家車', category: 'transport', group: '陸路' },
+        { id: 'train', emoji: '🚆', name: '列車', category: 'transport', group: '陸路' },
+        { id: 'tram', emoji: '🚊', name: '電車', category: 'transport', group: '陸路' },
+        { id: 'bicycle', emoji: '🚲', name: '單車', category: 'transport', group: '陸路' },
+        { id: 'motorcycle', emoji: '🛵', name: '電單車', category: 'transport', group: '陸路' },
+        { id: 'ferry', emoji: '⛴️', name: '渡輪', category: 'transport', group: '水上' },
+        { id: 'sailboat', emoji: '⛵', name: '帆船', category: 'transport', group: '水上' },
+        { id: 'ship', emoji: '🚢', name: '輪船', category: 'transport', group: '水上' },
+        { id: 'airplane', emoji: '✈️', name: '飛機', category: 'transport', group: '空中' },
+        { id: 'helicopter', emoji: '🚁', name: '直升機', category: 'transport', group: '空中' },
+
+        { id: 'sun', emoji: '☀️', name: '太陽', category: 'weatherFest', group: '天氣' },
+        { id: 'cloud', emoji: '☁️', name: '白雲', category: 'weatherFest', group: '天氣' },
+        { id: 'rain', emoji: '🌧️', name: '落雨', category: 'weatherFest', group: '天氣' },
+        { id: 'rainbow', emoji: '🌈', name: '彩虹', category: 'weatherFest', group: '天氣' },
+        { id: 'moon', emoji: '🌕', name: '圓月', category: 'weatherFest', group: '天氣' },
+        { id: 'star', emoji: '⭐', name: '星星', category: 'weatherFest', group: '天氣' },
+        { id: 'umbrella', emoji: '☂️', name: '雨遮', category: 'weatherFest', group: '天氣' },
+        { id: 'lantern', emoji: '🏮', name: '紅燈籠', category: 'weatherFest', group: '節慶' },
+        { id: 'mooncake', emoji: '🥮', name: '月餅', category: 'weatherFest', group: '節慶' },
+        { id: 'fireworks', emoji: '🎆', name: '煙花', category: 'weatherFest', group: '節慶' },
+        { id: 'gift', emoji: '🎁', name: '禮物', category: 'weatherFest', group: '節慶' },
+        { id: 'cake', emoji: '🎂', name: '生日蛋糕', category: 'weatherFest', group: '節慶' },
+
+        { id: 'piano', emoji: '🎹', name: '鋼琴', category: 'hobby', group: '樂器' },
+        { id: 'guitar', emoji: '🎸', name: '結他', category: 'hobby', group: '樂器' },
+        { id: 'violin', emoji: '🎻', name: '小提琴', category: 'hobby', group: '樂器' },
+        { id: 'drum', emoji: '🥁', name: '鼓', category: 'hobby', group: '樂器' },
+        { id: 'trumpet', emoji: '🎺', name: '小號', category: 'hobby', group: '樂器' },
+        { id: 'microphone', emoji: '🎤', name: '咪高峰', category: 'hobby', group: '興趣' },
+        { id: 'camera', emoji: '📷', name: '相機', category: 'hobby', group: '興趣' },
+        { id: 'palette', emoji: '🎨', name: '畫板', category: 'hobby', group: '興趣' },
+        { id: 'chess', emoji: '♟️', name: '棋子', category: 'hobby', group: '興趣' },
+        { id: 'puzzle', emoji: '🧩', name: '拼圖', category: 'hobby', group: '興趣' },
+        { id: 'balloon', emoji: '🎈', name: '氣球', category: 'hobby', group: '興趣' },
+        { id: 'medal', emoji: '🏅', name: '獎牌', category: 'hobby', group: '興趣' }
+      ],
+
+      worksheetSudokus: [
+        {
+          title: '練習卷・第七題',
+          grid: [
+            [0, 2, 0, 0],
+            [0, 1, 4, 2],
+            [0, 4, 0, 1],
+            [0, 0, 0, 4]
+          ],
+          solution: [
+            [4, 2, 1, 3],
+            [3, 1, 4, 2],
+            [2, 4, 3, 1],
+            [1, 3, 2, 4]
+          ]
+        },
+        {
+          title: '練習卷・第八題',
+          grid: [
+            [2, 1, 0, 3],
+            [0, 0, 2, 0],
+            [1, 4, 0, 0],
+            [0, 0, 0, 0]
+          ],
+          solution: [
+            [2, 1, 4, 3],
+            [4, 3, 2, 1],
+            [1, 4, 3, 2],
+            [3, 2, 1, 4]
+          ]
+        }
+      ],
+
+      sequencePads: [
+        { id: 0, emoji: '🍓', label: '士多啤梨' },
+        { id: 1, emoji: '🐢', label: '烏龜' },
+        { id: 2, emoji: '☀️', label: '太陽' },
+        { id: 3, emoji: '🫖', label: '茶壺' }
+      ],
+
+      dotFigures: [
+        {
+          name: '笑臉太陽',
+          emoji: '☀️',
+          points: [
+            [0.50, 0.14], [0.68, 0.18], [0.82, 0.30], [0.88, 0.48],
+            [0.84, 0.67], [0.71, 0.81], [0.53, 0.87], [0.34, 0.85],
+            [0.18, 0.74], [0.11, 0.56], [0.13, 0.37], [0.24, 0.22],
+            [0.37, 0.15], [0.64, 0.07], [0.88, 0.19]
+          ]
+        },
+        {
+          name: '可愛小貓頭',
+          emoji: '🐱',
+          points: [
+            [0.25, 0.45], [0.18, 0.16], [0.38, 0.27], [0.50, 0.25],
+            [0.62, 0.27], [0.82, 0.16], [0.75, 0.45], [0.85, 0.61],
+            [0.75, 0.79], [0.57, 0.87], [0.38, 0.86], [0.22, 0.77],
+            [0.14, 0.60], [0.36, 0.54], [0.64, 0.54]
+          ]
+        },
+        {
+          name: '盛開花朵',
+          emoji: '🌸',
+          points: [
+            [0.50, 0.14], [0.66, 0.20], [0.66, 0.37], [0.85, 0.38],
+            [0.86, 0.56], [0.68, 0.58], [0.74, 0.76], [0.58, 0.85],
+            [0.50, 0.71], [0.42, 0.85], [0.26, 0.76], [0.32, 0.58],
+            [0.14, 0.56], [0.15, 0.38], [0.34, 0.37]
+          ]
+        },
+        {
+          name: '小房子',
+          emoji: '🏡',
+          points: [
+            [0.18, 0.48], [0.50, 0.16], [0.82, 0.48], [0.73, 0.48],
+            [0.73, 0.84], [0.58, 0.84], [0.58, 0.63], [0.42, 0.63],
+            [0.42, 0.84], [0.27, 0.84], [0.27, 0.48], [0.18, 0.48],
+            [0.50, 0.16], [0.68, 0.18], [0.68, 0.34]
+          ]
+        },
+        {
+          name: '快樂小魚',
+          emoji: '🐟',
+          points: [
+            [0.74, 0.48], [0.92, 0.28], [0.89, 0.48], [0.92, 0.68],
+            [0.74, 0.48], [0.58, 0.30], [0.36, 0.30], [0.15, 0.48],
+            [0.36, 0.66], [0.58, 0.66], [0.74, 0.48], [0.45, 0.18],
+            [0.56, 0.30], [0.45, 0.78], [0.56, 0.66]
+          ]
+        }
+      ],
+
+      praises: [
+        '做得好呀！呢一步好穩陣，慢慢嚟就得。',
+        '啱晒！眼力同專注力都好棒！',
+        '好叻呀！繼續保持呢個節奏。',
+        '非常準確！每一步都好清晰。'
+      ]
+    };
+
+    const state = {
+      difficulty: 'easy',
+      activeGame: null,
+      usedIds: {
+        memory: new Set(),
+        sort: new Set(),
+        odd: new Set()
+      },
+      memory: {
+        cards: [],
+        flipped: [],
+        matchedCount: 0,
+        totalPairs: 3,
+        moves: 0,
+        lockBoard: false,
+        flipTimer: null
+      },
+      maze: {
+        size: 5,
+        grid: [],
+        player: { r: 0, c: 0 },
+        goal: { r: 4, c: 4 },
+        trail: [],
+        isDrawing: false,
+        completed: false
+      },
+      sort: {
+        mode: 'category',
+        index: 0,
+        total: 6,
+        score: 0,
+        answered: false,
+        questions: [],
+        oddData: null
+      },
+      sudoku: {
+        initial: [],
+        current: [],
+        solution: [],
+        selected: { r: 0, c: 1 },
+        solved: false,
+        sourceLabel: ''
+      },
+      sequence: {
+        length: 3,
+        seq: [],
+        playerIndex: 0,
+        phase: 'idle',
+        litPad: null,
+        timers: []
+      },
+      dots: {
+        count: 8,
+        points: [],
+        dotRadius: 33,
+        connectedIndex: 0,
+        isDragging: false,
+        completed: false,
+        figure: null,
+        hintHighlight: false
+      },
+      spot: {
+        cellCount: 4,
+        diffCount: 1,
+        leftItems: [],
+        rightItems: [],
+        diffIndices: new Set(),
+        foundIndices: new Set()
+      },
+      ot: {
+        stageIndex: 0,
+        phoneDigits: '',
+        phoneInput: '',
+        phonePhase: 'memorize',
+        phoneTimer: null,
+        foodTargets: [],
+        foodGrid: [],
+        foodPhase: 'memorize',
+        foodPicked: new Set(),
+        suitPattern: [],
+        suitUser: [],
+        suitChecked: false
+      }
+    };
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function pickFreshItems(count, bucketKey) {
+      const used = state.usedIds[bucketKey];
+      let pool = GAME_CONFIG.items.filter(item => !used.has(item.id));
+      if (pool.length < count) {
+        used.clear();
+        pool = [...GAME_CONFIG.items];
+      }
+      const chosen = shuffle(pool).slice(0, count);
+      chosen.forEach(item => used.add(item.id));
+      return chosen;
+    }
+
+    function clearAllGameTimers() {
+      clearSequenceTimers();
+      if (state.memory.flipTimer) {
+        clearTimeout(state.memory.flipTimer);
+        state.memory.flipTimer = null;
+      }
+      if (state.ot.phoneTimer) {
+        clearTimeout(state.ot.phoneTimer);
+        state.ot.phoneTimer = null;
+      }
+    }
+
+    function setDifficulty(diff) {
+      state.difficulty = diff;
+      document.querySelectorAll('.diff-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.diff === diff);
+      });
+      document.getElementById('currentDiffSummary').textContent = GAME_CONFIG.difficultyMeta[diff].summary;
+      if (state.activeGame) {
+        openGame(state.activeGame);
+      }
+    }
+
+    function showHome() {
+      clearAllGameTimers();
+      state.activeGame = null;
+      document.getElementById('gameView').classList.add('hidden');
+      document.getElementById('hubView').classList.remove('hidden');
+      document.getElementById('homeBtn').classList.add('hidden');
+    }
+
+    function setEncouragement(text, tone = 'normal') {
+      const box = document.getElementById('encouragementBox');
+      box.textContent = text;
+      box.className = 'encouragement-banner';
+      if (tone === 'celebrate') box.classList.add('celebrate');
+      if (tone === 'gentle') box.classList.add('gentle');
+    }
+
+    function openGame(gameKey) {
+      clearAllGameTimers();
+      state.activeGame = gameKey;
+      document.getElementById('hubView').classList.add('hidden');
+      document.getElementById('gameView').classList.remove('hidden');
+      document.getElementById('homeBtn').classList.remove('hidden');
+
+      const body = document.getElementById('gameBody');
+      const actions = document.getElementById('gameActions');
+      body.innerHTML = '';
+      actions.innerHTML = '';
+
+      if (gameKey === 'memory') initMemoryGame(body, actions);
+      if (gameKey === 'maze') initMazeGame(body, actions);
+      if (gameKey === 'sort') initSortGame(body, actions);
+      if (gameKey === 'sudoku') initSudokuGame(body, actions);
+      if (gameKey === 'sequence') initSequenceGame(body, actions);
+      if (gameKey === 'dots') initDotsGame(body, actions);
+      if (gameKey === 'spot') initSpotGame(body, actions);
+      if (gameKey === 'ot') initOtGame(body, actions);
+    }
+
+    /* 第 1 款：配對記憶卡 */
+    function initMemoryGame(body, actions) {
+      const pairMap = { easy: 3, medium: 6, hard: 8 };
+      const totalPairs = pairMap[state.difficulty];
+      const chosen = pickFreshItems(totalPairs, 'memory');
+
+      const deck = shuffle([...chosen, ...chosen]).map((item, idx) => ({
+        uid: idx,
+        id: item.id,
+        emoji: item.emoji,
+        name: item.name,
+        flipped: false,
+        matched: false
+      }));
+
+      state.memory = {
+        cards: deck,
+        flipped: [],
+        matchedCount: 0,
+        totalPairs,
+        moves: 0,
+        lockBoard: false,
+        flipTimer: null
+      };
+
+      document.getElementById('gameTitle').textContent = '🃏 配對記憶卡';
+      document.getElementById('gameInstruction').textContent =
+        '每次翻開兩張牌，記住佢哋嘅圖案同位置；搵齊相同嘅一對就會留低。';
+      updateMemoryStatus();
+      setEncouragement('請撳第一張牌開始，慢慢記住圖案喺邊度。');
+
+      const grid = document.createElement('div');
+      grid.className = 'memory-grid ' + (totalPairs === 3 ? 'cols-3' : 'cols-4');
+      grid.id = 'memoryGrid';
+      body.appendChild(grid);
+
+      const restartBtn = document.createElement('button');
+      restartBtn.className = 'btn btn-primary';
+      restartBtn.type = 'button';
+      restartBtn.textContent = '🔄 換一組新圖案重玩';
+      restartBtn.onclick = () => openGame('memory');
+      actions.appendChild(restartBtn);
+
+      renderMemoryCards();
+    }
+
+    function updateMemoryStatus() {
+      document.getElementById('gameStatusPill').textContent =
+        `已配對：${state.memory.matchedCount} / ${state.memory.totalPairs} 對`;
+    }
+
+    function renderMemoryCards() {
+      const grid = document.getElementById('memoryGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      state.memory.cards.forEach(card => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'memory-card';
+        if (card.flipped) btn.classList.add('revealed');
+        if (card.matched) btn.classList.add('matched');
+        btn.setAttribute('aria-label', card.flipped || card.matched ? `${card.name}，已翻開` : '蓋住嘅牌');
+
+        if (card.flipped || card.matched) {
+          btn.innerHTML = `<span class="card-emoji">${card.emoji}</span><span class="card-label">${card.name}</span>`;
+        } else {
+          btn.innerHTML = `<span class="card-back-mark">？</span>`;
+        }
+
+        btn.onclick = () => handleMemoryCardClick(card.uid);
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleMemoryCardClick(uid) {
+      const m = state.memory;
+      if (m.lockBoard) return;
+      const card = m.cards.find(c => c.uid === uid);
+      if (!card || card.flipped || card.matched) return;
+
+      card.flipped = true;
+      m.flipped.push(card);
+      renderMemoryCards();
+
+      if (m.flipped.length < 2) {
+        setEncouragement(`翻開咗「${card.name}」，再揀多一張牌睇吓。`);
+        return;
+      }
+
+      m.moves += 1;
+      const [first, second] = m.flipped;
+
+      if (first.id === second.id) {
+        first.matched = true;
+        second.matched = true;
+        m.flipped = [];
+        m.matchedCount += 1;
+        updateMemoryStatus();
+        renderMemoryCards();
+
+        if (m.matchedCount === m.totalPairs) {
+          setEncouragement(
+            `太叻啦！一共用咗 ${m.moves} 次翻牌就搵齊晒全部 ${m.totalPairs} 對！`,
+            'celebrate'
+          );
+        } else {
+          setEncouragement(`搵到一對「${first.name}」啦！${pickRandom(GAME_CONFIG.praises)}`, 'celebrate');
+        }
+      } else {
+        m.lockBoard = true;
+        setEncouragement('呢兩張唔同喎，留心記住佢哋嘅位置，一陣會自動蓋返埋。', 'gentle');
+        m.flipTimer = setTimeout(() => {
+          first.flipped = false;
+          second.flipped = false;
+          m.flipped = [];
+          m.lockBoard = false;
+          m.flipTimer = null;
+          renderMemoryCards();
+          setEncouragement('可以再試過，慢慢嚟唔使急。');
+        }, GAME_CONFIG.cardFlipBackDelayMs);
+      }
+    }
+
+    /* 第 2 款：手指迷宮 */
+    function initMazeGame(body, actions) {
+      const sizeMap = { easy: 5, medium: 7, hard: 9 };
+      const size = sizeMap[state.difficulty];
+      const generated = generateMazeGrid(size);
+
+      state.maze = {
+        size,
+        grid: generated,
+        player: { r: 0, c: 0 },
+        goal: { r: size - 1, c: size - 1 },
+        trail: [{ r: 0, c: 0 }],
+        isDrawing: false,
+        completed: false
+      };
+
+      document.getElementById('gameTitle').textContent = '🧭 手指迷宮';
+      document.getElementById('gameInstruction').textContent =
+        '由左上角綠色「起點」出發，用手指或觸控筆沿住通道行到右下角紅色「終點」。';
+      document.getElementById('gameStatusPill').textContent = `迷宮大小：${size} × ${size}`;
+      setEncouragement('撳住起點慢慢拖曳，或者直接點擊相鄰格子行過去。');
+
+      const stage = document.createElement('div');
+      stage.className = 'maze-stage';
+
+      const canvas = document.createElement('canvas');
+      canvas.id = 'mazeCanvas';
+      canvas.width = 540;
+      canvas.height = 540;
+      stage.appendChild(canvas);
+
+      const legend = document.createElement('div');
+      legend.className = 'maze-legend';
+      legend.innerHTML = '<span>🟢 起點（左上）</span><span>🔴 終點（右下）</span><span>🟦 走過嘅路線</span>';
+      stage.appendChild(legend);
+
+      body.appendChild(stage);
+
+      const resetBtn = document.createElement('button');
+      resetBtn.className = 'btn btn-secondary';
+      resetBtn.type = 'button';
+      resetBtn.textContent = '↩️ 重新行呢個迷宮';
+      resetBtn.onclick = () => {
+        state.maze.player = { r: 0, c: 0 };
+        state.maze.trail = [{ r: 0, c: 0 }];
+        state.maze.completed = false;
+        setEncouragement('已經返到起點，可以重新再行一次。');
+        drawMaze();
+      };
+
+      const newMazeBtn = document.createElement('button');
+      newMazeBtn.className = 'btn btn-primary';
+      newMazeBtn.type = 'button';
+      newMazeBtn.textContent = '✨ 換一個新迷宮';
+      newMazeBtn.onclick = () => openGame('maze');
+
+      actions.appendChild(resetBtn);
+      actions.appendChild(newMazeBtn);
+
+      bindMazeEvents(canvas);
+      drawMaze();
+    }
+
+    function generateMazeGrid(size) {
+      const cells = Array.from({ length: size }, (_, r) =>
+        Array.from({ length: size }, (_, c) => ({
+          r, c, visited: false,
+          walls: { top: true, right: true, bottom: true, left: true }
+        }))
+      );
+
+      function carve(r, c) {
+        cells[r][c].visited = true;
+        const dirs = shuffle([
+          { dr: -1, dc: 0, wall: 'top', opp: 'bottom' },
+          { dr: 0, dc: 1, wall: 'right', opp: 'left' },
+          { dr: 1, dc: 0, wall: 'bottom', opp: 'top' },
+          { dr: 0, dc: -1, wall: 'left', opp: 'right' }
+        ]);
+        for (const d of dirs) {
+          const nr = r + d.dr;
+          const nc = c + d.dc;
+          if (nr >= 0 && nr < size && nc >= 0 && nc < size && !cells[nr][nc].visited) {
+            cells[r][c].walls[d.wall] = false;
+            cells[nr][nc].walls[d.opp] = false;
+            carve(nr, nc);
+          }
+        }
+      }
+
+      carve(0, 0);
+      return cells;
+    }
+
+    function bindMazeEvents(canvas) {
+      function getCellFromEvent(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const x = (e.clientX - rect.left) * scaleX;
+        const y = (e.clientY - rect.top) * scaleY;
+        const pad = 16;
+        const usable = canvas.width - pad * 2;
+        const cellSize = usable / state.maze.size;
+        const c = Math.floor((x - pad) / cellSize);
+        const r = Math.floor((y - pad) / cellSize);
+        if (r < 0 || r >= state.maze.size || c < 0 || c >= state.maze.size) return null;
+        return { r, c };
+      }
+
+      function tryStepTo(target) {
+        const m = state.maze;
+        if (!target || m.completed) return;
+        const { r, c } = m.player;
+        const dr = target.r - r;
+        const dc = target.c - c;
+        if (Math.abs(dr) + Math.abs(dc) !== 1) return;
+
+        const curCell = m.grid[r][c];
+        let canMove = false;
+        if (dr === -1 && !curCell.walls.top) canMove = true;
+        if (dr === 1 && !curCell.walls.bottom) canMove = true;
+        if (dc === -1 && !curCell.walls.left) canMove = true;
+        if (dc === 1 && !curCell.walls.right) canMove = true;
+
+        if (!canMove) return;
+
+        m.player = { r: target.r, c: target.c };
+        const existingIdx = m.trail.findIndex(pt => pt.r === target.r && pt.c === target.c);
+        if (existingIdx !== -1) {
+          m.trail = m.trail.slice(0, existingIdx + 1);
+        } else {
+          m.trail.push({ r: target.r, c: target.c });
+        }
+
+        if (m.player.r === m.goal.r && m.player.c === m.goal.c) {
+          m.completed = true;
+          m.isDrawing = false;
+          setEncouragement(`恭喜晒！成功行到終點啦！${pickRandom(GAME_CONFIG.praises)}`, 'celebrate');
+        }
+        drawMaze();
+      }
+
+      canvas.onpointerdown = (e) => {
+        if (state.maze.completed) return;
+        canvas.setPointerCapture(e.pointerId);
+        const cell = getCellFromEvent(e);
+        if (!cell) return;
+        state.maze.isDrawing = true;
+        if (cell.r === state.maze.player.r && cell.c === state.maze.player.c) {
+          setEncouragement('好，慢慢沿住冇牆嘅路行過去。');
+        } else {
+          tryStepTo(cell);
+        }
+      };
+
+      canvas.onpointermove = (e) => {
+        if (!state.maze.isDrawing || state.maze.completed) return;
+        const cell = getCellFromEvent(e);
+        if (!cell) return;
+        if (cell.r !== state.maze.player.r || cell.c !== state.maze.player.c) {
+          tryStepTo(cell);
+        }
+      };
+
+      canvas.onpointerup = () => {
+        state.maze.isDrawing = false;
+      };
+    }
+
+    function drawMaze() {
+      const canvas = document.getElementById('mazeCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const m = state.maze;
+      const size = m.size;
+      const pad = 16;
+      const usable = canvas.width - pad * 2;
+      const cellSize = usable / size;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (m.trail.length > 0) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(47, 100, 142, 0.16)';
+        for (const pt of m.trail) {
+          ctx.fillRect(
+            pad + pt.c * cellSize + 4,
+            pad + pt.r * cellSize + 4,
+            cellSize - 8,
+            cellSize - 8
+          );
+        }
+
+        ctx.strokeStyle = '#2F648E';
+        ctx.lineWidth = Math.max(7, cellSize * 0.17);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        m.trail.forEach((pt, idx) => {
+          const cx = pad + (pt.c + 0.5) * cellSize;
+          const cy = pad + (pt.r + 0.5) * cellSize;
+          if (idx === 0) ctx.moveTo(cx, cy);
+          else ctx.lineTo(cx, cy);
+        });
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const startX = pad + 0.5 * cellSize;
+      const startY = pad + 0.5 * cellSize;
+      ctx.fillStyle = '#3E6B52';
+      ctx.beginPath();
+      ctx.arc(startX, startY, cellSize * 0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `bold ${Math.round(cellSize * 0.28)}px "Noto Sans TC", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('起', startX, startY + 1);
+
+      const goalX = pad + (m.goal.c + 0.5) * cellSize;
+      const goalY = pad + (m.goal.r + 0.5) * cellSize;
+      ctx.fillStyle = '#C94A38';
+      ctx.beginPath();
+      ctx.arc(goalX, goalY, cellSize * 0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText('終', goalX, goalY + 1);
+
+      ctx.strokeStyle = '#232A26';
+      ctx.lineWidth = size <= 5 ? 5 : size === 7 ? 4 : 3.5;
+      ctx.lineCap = 'square';
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const w = m.grid[r][c].walls;
+          const x1 = pad + c * cellSize;
+          const y1 = pad + r * cellSize;
+          const x2 = x1 + cellSize;
+          const y2 = y1 + cellSize;
+
+          ctx.beginPath();
+          if (w.top) { ctx.moveTo(x1, y1); ctx.lineTo(x2, y1); }
+          if (w.right) { ctx.moveTo(x2, y1); ctx.lineTo(x2, y2); }
+          if (w.bottom) { ctx.moveTo(x2, y2); ctx.lineTo(x1, y2); }
+          if (w.left) { ctx.moveTo(x1, y2); ctx.lineTo(x1, y1); }
+          ctx.stroke();
+        }
+      }
+
+      const px = pad + (m.player.c + 0.5) * cellSize;
+      const py = pad + (m.player.r + 0.5) * cellSize;
+      ctx.fillStyle = '#2F648E';
+      ctx.beginPath();
+      ctx.arc(px, py, cellSize * 0.21, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    /* 第 3 款：圖案分類與辨別 */
+    function initSortGame(body, actions) {
+      const total = 6;
+      if (state.difficulty === 'hard') {
+        const oddRounds = Array.from({ length: total }, () => buildOddOneOutRound());
+        state.sort = {
+          mode: 'odd',
+          index: 0,
+          total,
+          score: 0,
+          answered: false,
+          questions: [],
+          oddData: oddRounds
+        };
+        document.getElementById('gameTitle').textContent = '🔍 找出不同類';
+        document.getElementById('gameInstruction').textContent =
+          '下面有四個圖案，其中三個屬於同一類，請撳出嗰個「唔同類」嘅圖案。';
+      } else {
+        const items = pickFreshItems(total, 'sort');
+        const allCats = Object.keys(GAME_CONFIG.categories);
+        const choiceCount = state.difficulty === 'easy' ? 2 : 3;
+
+        const questions = items.map(item => {
+          const distractors = shuffle(allCats.filter(k => k !== item.category)).slice(0, choiceCount - 1);
+          const options = shuffle([item.category, ...distractors]).map(key => ({
+            key,
+            label: GAME_CONFIG.categories[key].label
+          }));
+          return { item, options };
+        });
+
+        state.sort = {
+          mode: 'category',
+          index: 0,
+          total,
+          score: 0,
+          answered: false,
+          questions,
+          oddData: null
+        };
+        document.getElementById('gameTitle').textContent = '🧺 圖案分類';
+        document.getElementById('gameInstruction').textContent =
+          '睇清楚畫面中嘅圖案，揀出最啱佢嘅類別。';
+      }
+
+      renderSortQuestion(body, actions);
+    }
+
+    function buildOddOneOutRound() {
+      const catKeys = shuffle(Object.keys(GAME_CONFIG.categories));
+      const mainCat = catKeys[0];
+      const otherCat = catKeys[1];
+
+      const mainPool = GAME_CONFIG.items.filter(i => i.category === mainCat);
+      const otherPool = GAME_CONFIG.items.filter(i => i.category === otherCat);
+
+      const sameThree = shuffle(mainPool).slice(0, 3);
+      const oddItem = pickRandom(otherPool);
+
+      const cards = shuffle([
+        ...sameThree.map(it => ({ ...it, isOdd: false })),
+        { ...oddItem, isOdd: true }
+      ]);
+
+      return {
+        cards,
+        oddItem,
+        mainLabel: GAME_CONFIG.categories[mainCat].label,
+        otherLabel: GAME_CONFIG.categories[otherCat].label
+      };
+    }
+
+    function renderSortQuestion(body, actions) {
+      const s = state.sort;
+      s.answered = false;
+      body.innerHTML = '';
+      actions.innerHTML = '';
+
+      document.getElementById('gameStatusPill').textContent =
+        `第 ${s.index + 1} / ${s.total} 題 ｜ 答對：${s.score} 題`;
+
+      if (s.mode === 'odd') {
+        const round = s.oddData[s.index];
+        setEncouragement('睇吓邊一個同其他三個唔係同一類？');
+
+        const stage = document.createElement('div');
+        stage.className = 'sort-stage';
+
+        const grid = document.createElement('div');
+        grid.className = 'odd-grid';
+
+        round.cards.forEach(card => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'odd-card';
+          btn.innerHTML = `<span class="odd-emoji">${card.emoji}</span><span class="odd-name">${card.name}</span>`;
+          btn.onclick = () => {
+            if (s.answered) return;
+            s.answered = true;
+            if (card.isOdd) {
+              btn.classList.add('correct');
+              s.score += 1;
+              setEncouragement(
+                `啱啦！「${card.name}」屬於「${round.otherLabel}」，另外三個都係「${round.mainLabel}」。`,
+                'celebrate'
+              );
+            } else {
+              btn.classList.add('wrong');
+              grid.querySelectorAll('.odd-card').forEach((el, idx) => {
+                if (round.cards[idx].isOdd) el.classList.add('correct');
+              });
+              setEncouragement(
+                `差少少，「${round.oddItem.name}」先係唔同類；另外三個都係「${round.mainLabel}」。`,
+                'gentle'
+              );
+            }
+            updateSortNextButton(body, actions);
+          };
+          grid.appendChild(btn);
+        });
+
+        stage.appendChild(grid);
+        body.appendChild(stage);
+        return;
+      }
+
+      const q = s.questions[s.index];
+      setEncouragement(`「${q.item.name}」應該屬於邊一類呢？`);
+
+      const stage = document.createElement('div');
+      stage.className = 'sort-stage';
+
+      const box = document.createElement('div');
+      box.className = 'sort-item-box';
+      box.innerHTML = `<span class="sort-item-emoji">${q.item.emoji}</span><div class="sort-item-name">${q.item.name}</div>`;
+      stage.appendChild(box);
+
+      const choices = document.createElement('div');
+      choices.className = 'sort-choices' + (q.options.length === 3 ? ' three-cols' : '');
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.textContent = opt.label;
+        btn.onclick = () => {
+          if (s.answered) return;
+          s.answered = true;
+          if (opt.key === q.item.category) {
+            btn.classList.add('correct');
+            s.score += 1;
+            setEncouragement(`啱晒！「${q.item.name}」就係「${opt.label}」。${pickRandom(GAME_CONFIG.praises)}`, 'celebrate');
+          } else {
+            btn.classList.add('wrong');
+            const rightLabel = GAME_CONFIG.categories[q.item.category].label;
+            choices.querySelectorAll('.choice-btn').forEach(b => {
+              if (b.textContent === rightLabel) b.classList.add('correct');
+            });
+            setEncouragement(`唔緊要，「${q.item.name}」其實係屬於「${rightLabel}」㗎。`, 'gentle');
+          }
+          updateSortNextButton(body, actions);
+        };
+        choices.appendChild(btn);
+      });
+
+      stage.appendChild(choices);
+      body.appendChild(stage);
+    }
+
+    function updateSortNextButton(body, actions) {
+      const s = state.sort;
+      actions.innerHTML = '';
+      document.getElementById('gameStatusPill').textContent =
+        `第 ${s.index + 1} / ${s.total} 題 ｜ 答對：${s.score} 題`;
+
+      if (s.index + 1 < s.total) {
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'btn btn-primary';
+        nextBtn.type = 'button';
+        nextBtn.textContent = '下一題 ➡️';
+        nextBtn.onclick = () => {
+          s.index += 1;
+          renderSortQuestion(body, actions);
+        };
+        actions.appendChild(nextBtn);
+      } else {
+        setEncouragement(
+          `完成晒今組 ${s.total} 題啦！一共答對 ${s.score} 題，表現好棒！`,
+          'celebrate'
+        );
+        const againBtn = document.createElement('button');
+        againBtn.className = 'btn btn-warm';
+        againBtn.type = 'button';
+        againBtn.textContent = '🔄 再玩一組新題目';
+        againBtn.onclick = () => initSortGame(body, actions);
+        actions.appendChild(againBtn);
+      }
+    }
+
+    /* 第 4 款：4×4 迷你數獨 */
+    function generateFullSudokuSolution() {
+      const grid = Array.from({ length: 4 }, () => Array(4).fill(0));
+      const nums = [1, 2, 3, 4];
+
+      function isValid(r, c, val) {
+        for (let i = 0; i < 4; i++) {
+          if (grid[r][i] === val || grid[i][c] === val) return false;
+        }
+        const br = Math.floor(r / 2) * 2;
+        const bc = Math.floor(c / 2) * 2;
+        for (let r2 = br; r2 < br + 2; r2++) {
+          for (let c2 = bc; c2 < bc + 2; c2++) {
+            if (grid[r2][c2] === val) return false;
+          }
+        }
+        return true;
+      }
+
+      function fill(pos) {
+        if (pos === 16) return true;
+        const r = Math.floor(pos / 4);
+        const c = pos % 4;
+        for (const val of shuffle(nums)) {
+          if (isValid(r, c, val)) {
+            grid[r][c] = val;
+            if (fill(pos + 1)) return true;
+            grid[r][c] = 0;
+          }
+        }
+        return false;
+      }
+
+      fill(0);
+      return grid;
+    }
+
+    function countSudokuSolutions(board, limit = 2) {
+      let emptyR = -1;
+      let emptyC = -1;
+      for (let r = 0; r < 4 && emptyR === -1; r++) {
+        for (let c = 0; c < 4; c++) {
+          if (board[r][c] === 0) {
+            emptyR = r;
+            emptyC = c;
+            break;
+          }
+        }
+      }
+      if (emptyR === -1) return 1;
+
+      let count = 0;
+      for (let val = 1; val <= 4; val++) {
+        if (canPlaceInBoard(board, emptyR, emptyC, val)) {
+          board[emptyR][emptyC] = val;
+          count += countSudokuSolutions(board, limit);
+          board[emptyR][emptyC] = 0;
+          if (count >= limit) return count;
+        }
+      }
+      return count;
+    }
+
+    function canPlaceInBoard(board, r, c, val) {
+      for (let i = 0; i < 4; i++) {
+        if (i !== c && board[r][i] === val) return false;
+        if (i !== r && board[i][c] === val) return false;
+      }
+      const br = Math.floor(r / 2) * 2;
+      const bc = Math.floor(c / 2) * 2;
+      for (let r2 = br; r2 < br + 2; r2++) {
+        for (let c2 = bc; c2 < bc + 2; c2++) {
+          if ((r2 !== r || c2 !== c) && board[r2][c2] === val) return false;
+        }
+      }
+      return true;
+    }
+
+    function buildUniqueSudokuPuzzle(givenTarget) {
+      for (let attempt = 0; attempt < 40; attempt++) {
+        const solution = generateFullSudokuSolution();
+        const puzzle = solution.map(row => [...row]);
+        const coords = shuffle(
+          Array.from({ length: 16 }, (_, idx) => ({ r: Math.floor(idx / 4), c: idx % 4 }))
+        );
+        let cluesLeft = 16;
+
+        for (const { r, c } of coords) {
+          if (cluesLeft <= givenTarget) break;
+          const backup = puzzle[r][c];
+          puzzle[r][c] = 0;
+          const copyForCheck = puzzle.map(row => [...row]);
+          if (countSudokuSolutions(copyForCheck, 2) === 1) {
+            cluesLeft -= 1;
+          } else {
+            puzzle[r][c] = backup;
+          }
+        }
+
+        if (cluesLeft <= givenTarget + 1) {
+          return { puzzle, solution };
+        }
+      }
+      const fallback = generateFullSudokuSolution();
+      const puzzle = fallback.map((row, r) => row.map((v, c) => ((r + c) % 2 === 0 ? v : 0)));
+      return { puzzle, solution: fallback };
+    }
+
+    function initSudokuGame(body, actions) {
+      const clueMap = { easy: 10, medium: 6, hard: 5 };
+      const targetClues = clueMap[state.difficulty];
+      let puzzleData;
+      let sourceLabel = `隨機生成・${GAME_CONFIG.difficultyMeta[state.difficulty].label}`;
+
+      if (state.difficulty === 'medium' && Math.random() < 0.35) {
+        const ws = pickRandom(GAME_CONFIG.worksheetSudokus);
+        puzzleData = {
+          puzzle: ws.grid.map(row => [...row]),
+          solution: ws.solution.map(row => [...row])
+        };
+        sourceLabel = ws.title;
+      } else {
+        puzzleData = buildUniqueSudokuPuzzle(targetClues);
+      }
+
+      let firstEmpty = { r: 0, c: 0 };
+      outer: for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          if (puzzleData.puzzle[r][c] === 0) {
+            firstEmpty = { r, c };
+            break outer;
+          }
+        }
+      }
+
+      state.sudoku = {
+        initial: puzzleData.puzzle.map(row => [...row]),
+        current: puzzleData.puzzle.map(row => [...row]),
+        solution: puzzleData.solution.map(row => [...row]),
+        selected: firstEmpty,
+        solved: false,
+        sourceLabel
+      };
+
+      document.getElementById('gameTitle').textContent = '🔢 4×4 迷你數獨';
+      document.getElementById('gameInstruction').textContent =
+        '先點選一個白色空格，再撳下面嘅數字 1 至 4。';
+      updateSudokuStatus();
+      setEncouragement('每橫行、每直行同每個粗線小方格入面，1 至 4 各自只會出現一次。');
+
+      const stage = document.createElement('div');
+      stage.className = 'sudoku-stage';
+
+      const ruleNote = document.createElement('div');
+      ruleNote.className = 'sudoku-rule-note';
+      ruleNote.textContent = '玩法：在空格填入 1 至 4，每橫行、每直行及每個粗線小方格內數字不可重複。';
+      stage.appendChild(ruleNote);
+
+      const boardEl = document.createElement('div');
+      boardEl.className = 'sudoku-board';
+      boardEl.id = 'sudokuBoard';
+      stage.appendChild(boardEl);
+
+      const keypad = document.createElement('div');
+      keypad.className = 'sudoku-keypad';
+      [1, 2, 3, 4].forEach(num => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'num-btn';
+        btn.textContent = String(num);
+        btn.onclick = () => inputSudokuNumber(num);
+        keypad.appendChild(btn);
+      });
+
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'num-btn clear-btn';
+      clearBtn.textContent = '清除';
+      clearBtn.onclick = () => inputSudokuNumber(0);
+      keypad.appendChild(clearBtn);
+
+      stage.appendChild(keypad);
+      body.appendChild(stage);
+
+      const hintBtn = document.createElement('button');
+      hintBtn.className = 'btn btn-hint';
+      hintBtn.type = 'button';
+      hintBtn.textContent = '💡 提示一步';
+      hintBtn.onclick = giveSudokuHint;
+
+      const resetBtn = document.createElement('button');
+      resetBtn.className = 'btn btn-secondary';
+      resetBtn.type = 'button';
+      resetBtn.textContent = '↩️ 清空重填';
+      resetBtn.onclick = () => {
+        state.sudoku.current = state.sudoku.initial.map(row => [...row]);
+        state.sudoku.solved = false;
+        updateSudokuStatus();
+        renderSudokuBoard();
+        setEncouragement('已經還原返最初嘅題目，可以重新填寫。');
+      };
+
+      const newBtn = document.createElement('button');
+      newBtn.className = 'btn btn-primary';
+      newBtn.type = 'button';
+      newBtn.textContent = '✨ 換一題新數獨';
+      newBtn.onclick = () => openGame('sudoku');
+
+      actions.appendChild(hintBtn);
+      actions.appendChild(resetBtn);
+      actions.appendChild(newBtn);
+
+      renderSudokuBoard();
+    }
+
+    function countFilledCells() {
+      let filled = 0;
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          if (state.sudoku.current[r][c] !== 0) filled += 1;
+        }
+      }
+      return filled;
+    }
+
+    function updateSudokuStatus() {
+      document.getElementById('gameStatusPill').textContent =
+        `已填：${countFilledCells()} / 16 格`;
+    }
+
+    function getSudokuConflictReason(r, c, val) {
+      if (!val) return null;
+      for (let cc = 0; cc < 4; cc++) {
+        if (cc !== c && state.sudoku.current[r][cc] === val) {
+          return `呢一橫行已經有 ${val} 囉，試試其他數字吧！`;
+        }
+      }
+      for (let rr = 0; rr < 4; rr++) {
+        if (rr !== r && state.sudoku.current[rr][c] === val) {
+          return `呢一直行已經有 ${val} 囉，試試其他數字吧！`;
+        }
+      }
+      const br = Math.floor(r / 2) * 2;
+      const bc = Math.floor(c / 2) * 2;
+      for (let rr = br; rr < br + 2; rr++) {
+        for (let cc = bc; cc < bc + 2; cc++) {
+          if ((rr !== r || cc !== c) && state.sudoku.current[rr][cc] === val) {
+            return `呢個粗線小方格入面已經有 ${val} 囉，試試其他數字吧！`;
+          }
+        }
+      }
+      return null;
+    }
+
+    function renderSudokuBoard() {
+      const boardEl = document.getElementById('sudokuBoard');
+      if (!boardEl) return;
+      const s = state.sudoku;
+      boardEl.innerHTML = '';
+
+      const sel = s.selected;
+      const selBr = Math.floor(sel.r / 2);
+      const selBc = Math.floor(sel.c / 2);
+
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const val = s.current[r][c];
+          const isGiven = s.initial[r][c] !== 0;
+          const isSelected = sel.r === r && sel.c === c;
+          const sameBox = Math.floor(r / 2) === selBr && Math.floor(c / 2) === selBc;
+          const isPeer = !isSelected && (r === sel.r || c === sel.c || sameBox);
+          const conflict = !isGiven && val !== 0 && Boolean(getSudokuConflictReason(r, c, val));
+
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'sudoku-cell';
+          if (c === 1) cell.classList.add('border-right-thick');
+          if (r === 1) cell.classList.add('border-bottom-thick');
+          if (isGiven) cell.classList.add('given');
+          if (isPeer) cell.classList.add('peer');
+          if (isSelected) cell.classList.add('selected');
+          if (conflict) cell.classList.add('conflict');
+          if (s.solved) cell.classList.add('solved-flash');
+
+          cell.textContent = val === 0 ? '' : String(val);
+          cell.setAttribute('aria-label', `第 ${r + 1} 橫行第 ${c + 1} 直行，${val === 0 ? '空格' : '數字 ' + val}`);
+          cell.onclick = () => {
+            s.selected = { r, c };
+            renderSudokuBoard();
+            if (isGiven) {
+              setEncouragement('灰底數字係題目原本提供嘅，可以揀其他白色空格嚟填。');
+            } else {
+              setEncouragement(`揀咗第 ${r + 1} 橫行、第 ${c + 1} 直行，請撳 1 至 4。`);
+            }
+          };
+          boardEl.appendChild(cell);
+        }
+      }
+    }
+
+    function inputSudokuNumber(num) {
+      const s = state.sudoku;
+      if (s.solved) return;
+      const { r, c } = s.selected;
+      if (s.initial[r][c] !== 0) {
+        setEncouragement('呢格係題目數字，唔使改動，請揀白色空格。', 'gentle');
+        return;
+      }
+
+      s.current[r][c] = num;
+      updateSudokuStatus();
+
+      if (num === 0) {
+        renderSudokuBoard();
+        setEncouragement('已經清走呢格嘅數字，可以再揀過。');
+        return;
+      }
+
+      const reason = getSudokuConflictReason(r, c, num);
+      if (reason) {
+        renderSudokuBoard();
+        setEncouragement(reason, 'gentle');
+        return;
+      }
+
+      if (countFilledCells() === 16) {
+        const allMatch = s.current.every((row, ri) =>
+          row.every((v, ci) => v === s.solution[ri][ci])
+        );
+        if (allMatch) {
+          s.solved = true;
+          renderSudokuBoard();
+          setEncouragement(
+            `嘩，成個 4×4 數獨都填啱晒啦！${pickRandom(GAME_CONFIG.praises)}`,
+            'celebrate'
+          );
+          return;
+        }
+      }
+
+      renderSudokuBoard();
+      moveToNextEmptyCell(r, c);
+      setEncouragement(`填入咗 ${num}，${pickRandom(GAME_CONFIG.praises)}`, 'celebrate');
+    }
+
+    function moveToNextEmptyCell(startR, startC) {
+      const s = state.sudoku;
+      for (let step = 1; step <= 16; step++) {
+        const idx = (startR * 4 + startC + step) % 16;
+        const rr = Math.floor(idx / 4);
+        const cc = idx % 4;
+        if (s.initial[rr][cc] === 0 && s.current[rr][cc] === 0) {
+          s.selected = { r: rr, c: cc };
+          renderSudokuBoard();
+          return;
+        }
+      }
+    }
+
+    function giveSudokuHint() {
+      const s = state.sudoku;
+      if (s.solved) return;
+      const { r, c } = s.selected;
+      let targetR = r;
+      let targetC = c;
+
+      if (s.initial[r][c] !== 0 || s.current[r][c] === s.solution[r][c]) {
+        let found = false;
+        for (let rr = 0; rr < 4 && !found; rr++) {
+          for (let cc = 0; cc < 4; cc++) {
+            if (s.initial[rr][cc] === 0 && s.current[rr][cc] !== s.solution[rr][cc]) {
+              targetR = rr;
+              targetC = cc;
+              found = true;
+              break;
+            }
+          }
+        }
+        if (!found) return;
+      }
+
+      const ans = s.solution[targetR][targetC];
+      s.selected = { r: targetR, c: targetC };
+      s.current[targetR][targetC] = ans;
+      updateSudokuStatus();
+
+      const allMatch = countFilledCells() === 16 && s.current.every((row, ri) =>
+        row.every((v, ci) => v === s.solution[ri][ci])
+      );
+      if (allMatch) {
+        s.solved = true;
+        renderSudokuBoard();
+        setEncouragement('成個數獨都完成啦！做得非常好！', 'celebrate');
+      } else {
+        renderSudokuBoard();
+        moveToNextEmptyCell(targetR, targetC);
+        setEncouragement(`提示：第 ${targetR + 1} 橫行、第 ${targetC + 1} 直行應該填 ${ans}。`, 'gentle');
+      }
+    }
+
+    /* 第 5 款：依序亮燈記憶（特大圖案版） */
+    function clearSequenceTimers() {
+      state.sequence.timers.forEach(id => clearTimeout(id));
+      state.sequence.timers = [];
+    }
+
+    function initSequenceGame(body, actions) {
+      const lenMap = { easy: 3, medium: 4, hard: 5 };
+      const length = lenMap[state.difficulty];
+      const seq = Array.from({ length }, () => Math.floor(Math.random() * 4));
+
+      state.sequence = {
+        length,
+        seq,
+        playerIndex: 0,
+        phase: 'idle',
+        litPad: null,
+        timers: []
+      };
+
+      document.getElementById('gameTitle').textContent = '✨ 依序亮燈記憶';
+      document.getElementById('gameInstruction').textContent =
+        `先睇清楚 ${length} 個大圖案逐一亮起嘅次序，播放完之後跟住原本次序撳返出嚟。`;
+      document.getElementById('gameStatusPill').textContent = `今局步數：${length} 步`;
+
+      const stage = document.createElement('div');
+      stage.className = 'sequence-stage';
+
+      const progress = document.createElement('div');
+      progress.className = 'sequence-progress';
+      progress.id = 'sequenceProgress';
+      progress.textContent = `準備播放 ${length} 步次序`;
+      stage.appendChild(progress);
+
+      const grid = document.createElement('div');
+      grid.className = 'sequence-grid';
+      grid.id = 'sequenceGrid';
+
+      GAME_CONFIG.sequencePads.forEach(pad => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `seq-pad pad-${pad.id}`;
+        btn.dataset.padId = String(pad.id);
+        btn.innerHTML = `<span class="seq-emoji">${pad.emoji}</span><span class="seq-label">${pad.label}</span>`;
+        btn.onclick = () => handleSequencePadClick(pad.id);
+        grid.appendChild(btn);
+      });
+
+      stage.appendChild(grid);
+      body.appendChild(stage);
+
+      const replayBtn = document.createElement('button');
+      replayBtn.className = 'btn btn-secondary';
+      replayBtn.type = 'button';
+      replayBtn.textContent = '🔁 再睇一次次序';
+      replayBtn.onclick = () => playSequenceDemo();
+
+      const newBtn = document.createElement('button');
+      newBtn.className = 'btn btn-primary';
+      newBtn.type = 'button';
+      newBtn.textContent = '✨ 換一組新次序';
+      newBtn.onclick = () => openGame('sequence');
+
+      actions.appendChild(replayBtn);
+      actions.appendChild(newBtn);
+
+      playSequenceDemo();
+    }
+
+    function setSequencePadDisabled(disabled) {
+      document.querySelectorAll('#sequenceGrid .seq-pad').forEach(btn => {
+        btn.disabled = disabled;
+      });
+    }
+
+    function highlightSequencePad(padId, durationMs = 560) {
+      document.querySelectorAll('#sequenceGrid .seq-pad').forEach(btn => {
+        btn.classList.toggle('lit', Number(btn.dataset.padId) === padId);
+      });
+      const t = setTimeout(() => {
+        document.querySelectorAll('#sequenceGrid .seq-pad').forEach(btn => {
+          btn.classList.remove('lit');
+        });
+      }, durationMs);
+      state.sequence.timers.push(t);
+    }
+
+    function playSequenceDemo() {
+      clearSequenceTimers();
+      const s = state.sequence;
+      s.phase = 'showing';
+      s.playerIndex = 0;
+      setSequencePadDisabled(true);
+
+      const progressEl = document.getElementById('sequenceProgress');
+      setEncouragement('請留心睇住邊個大圖案亮起，記住先後次序。');
+
+      const stepGap = state.difficulty === 'easy' ? 920 : state.difficulty === 'medium' ? 820 : 740;
+      const litDuration = 540;
+
+      s.seq.forEach((padId, idx) => {
+        const startDelay = 450 + idx * stepGap;
+        const t1 = setTimeout(() => {
+          if (progressEl) {
+            progressEl.textContent = `正在示範（第 ${idx + 1} / ${s.length} 步）`;
+          }
+          highlightSequencePad(padId, litDuration);
+        }, startDelay);
+        s.timers.push(t1);
+      });
+
+      const finishDelay = 450 + s.seq.length * stepGap + 150;
+      const tDone = setTimeout(() => {
+        s.phase = 'input';
+        setSequencePadDisabled(false);
+        if (progressEl) {
+          progressEl.textContent = `輪到你撳啦（第 1 / ${s.length} 步）`;
+        }
+        setEncouragement('好，依家請跟住啱啱睇到嘅次序撳返出嚟。');
+      }, finishDelay);
+      s.timers.push(tDone);
+    }
+
+    function handleSequencePadClick(padId) {
+      const s = state.sequence;
+      if (s.phase !== 'input') return;
+
+      highlightSequencePad(padId, 340);
+      const expected = s.seq[s.playerIndex];
+      const padInfo = GAME_CONFIG.sequencePads[padId];
+      const progressEl = document.getElementById('sequenceProgress');
+
+      if (padId === expected) {
+        s.playerIndex += 1;
+        if (s.playerIndex === s.length) {
+          s.phase = 'done';
+          setSequencePadDisabled(true);
+          if (progressEl) {
+            progressEl.textContent = `全部 ${s.length} 步都啱晒！`;
+          }
+          setEncouragement(
+            `好勁呀！完整記住晒 ${s.length} 步次序！${pickRandom(GAME_CONFIG.praises)}`,
+            'celebrate'
+          );
+        } else {
+          if (progressEl) {
+            progressEl.textContent = `啱啦！繼續第 ${s.playerIndex + 1} / ${s.length} 步`;
+          }
+          setEncouragement(`撳啱咗「${padInfo.label}」，繼續下一步。`);
+        }
+      } else {
+        s.phase = 'mistake';
+        setSequencePadDisabled(true);
+        const expectedInfo = GAME_CONFIG.sequencePads[expected];
+        if (progressEl) {
+          progressEl.textContent = `第 ${s.playerIndex + 1} 步唔係「${padInfo.label}」`;
+        }
+        setEncouragement(
+          `差少少，呢一步應該係「${expectedInfo.label}」。可以撳「再睇一次次序」再試過！`,
+          'gentle'
+        );
+      }
+    }
+
+    /* 第 6 款：數字連線（圓點再放大 50%：22px -> 33px，防重疊間距同步放大） */
+    function spreadPointsWithoutOverlap(rawPoints, canvasSize, pad, radius) {
+      const usable = canvasSize - pad * 2;
+      const minDist = radius * 2 + 14;
+      const minCoord = pad + radius;
+      const maxCoord = canvasSize - pad - radius;
+
+      const pts = rawPoints.map(([nx, ny], idx) => ({
+        num: idx + 1,
+        x: pad + nx * usable,
+        y: pad + ny * usable
+      }));
+
+      for (let iter = 0; iter < 110; iter++) {
+        let moved = false;
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            const dx = pts[j].x - pts[i].x;
+            const dy = pts[j].y - pts[i].y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < minDist) {
+              moved = true;
+              const angle = dist > 0.001 ? Math.atan2(dy, dx) : ((i * 1.7 + j) % (Math.PI * 2));
+              const push = (minDist - dist) / 2 + 0.6;
+              const ox = Math.cos(angle) * push;
+              const oy = Math.sin(angle) * push;
+
+              pts[i].x = Math.min(maxCoord, Math.max(minCoord, pts[i].x - ox));
+              pts[i].y = Math.min(maxCoord, Math.max(minCoord, pts[i].y - oy));
+              pts[j].x = Math.min(maxCoord, Math.max(minCoord, pts[j].x + ox));
+              pts[j].y = Math.min(maxCoord, Math.max(minCoord, pts[j].y + oy));
+            }
+          }
+        }
+        if (!moved) break;
+      }
+
+      return pts;
+    }
+
+    function initDotsGame(body, actions) {
+      const countMap = { easy: 8, medium: 12, hard: 15 };
+      const count = countMap[state.difficulty];
+      const figure = pickRandom(GAME_CONFIG.dotFigures);
+      const sampledNorm = figure.points.slice(0, count);
+
+      const canvasSize = 580;
+      const pad = 48;
+      const dotRadius = 33;
+      const points = spreadPointsWithoutOverlap(sampledNorm, canvasSize, pad, dotRadius);
+
+      state.dots = {
+        count,
+        points,
+        dotRadius,
+        connectedIndex: 0,
+        isDragging: false,
+        completed: false,
+        figure,
+        hintHighlight: false
+      };
+
+      document.getElementById('gameTitle').textContent = '🔗 數字連線';
+      document.getElementById('gameInstruction').textContent =
+        `由數字 1 開始，一路連到數字 ${count}，可以用手指拖曳或者逐點輕觸連線。`;
+      updateDotsStatus();
+      setEncouragement('先搵出紅色圓圈「1」，連去「2」，如此類推。');
+
+      const stage = document.createElement('div');
+      stage.className = 'dots-stage';
+
+      const canvas = document.createElement('canvas');
+      canvas.id = 'dotsCanvas';
+      canvas.width = canvasSize;
+      canvas.height = canvasSize;
+      stage.appendChild(canvas);
+
+      const reveal = document.createElement('div');
+      reveal.className = 'dots-reveal-card hidden';
+      reveal.id = 'dotsRevealCard';
+      reveal.innerHTML = `<span class="reveal-emoji">${figure.emoji}</span><span>揭曉圖案：${figure.name}</span>`;
+      stage.appendChild(reveal);
+
+      body.appendChild(stage);
+
+      const hintBtn = document.createElement('button');
+      hintBtn.className = 'btn btn-hint';
+      hintBtn.type = 'button';
+      hintBtn.textContent = '💡 提示下一個數字';
+      hintBtn.onclick = () => {
+        const d = state.dots;
+        if (d.completed) return;
+        d.hintHighlight = true;
+        drawDots();
+        setEncouragement(`下一個要搵嘅數字係「${d.connectedIndex + 1}」，已經用金色圈標示出嚟。`, 'gentle');
+      };
+
+      const resetBtn = document.createElement('button');
+      resetBtn.className = 'btn btn-secondary';
+      resetBtn.type = 'button';
+      resetBtn.textContent = '↩️ 重新連線';
+      resetBtn.onclick = () => openGame('dots');
+
+      const newBtn = document.createElement('button');
+      newBtn.className = 'btn btn-primary';
+      newBtn.type = 'button';
+      newBtn.textContent = '✨ 換一組新連線';
+      newBtn.onclick = () => openGame('dots');
+
+      actions.appendChild(hintBtn);
+      actions.appendChild(resetBtn);
+      actions.appendChild(newBtn);
+
+      bindDotsEvents(canvas);
+      drawDots();
+    }
+
+    function updateDotsStatus() {
+      const d = state.dots;
+      const currentNum = d.completed ? d.count : d.connectedIndex;
+      document.getElementById('gameStatusPill').textContent =
+        `已連到：${currentNum} / ${d.count}`;
+    }
+
+    function bindDotsEvents(canvas) {
+      function getCanvasPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+          y: ((e.clientY - rect.top) / rect.height) * canvas.height
+        };
+      }
+
+      function checkHitNextDot(pos) {
+        const d = state.dots;
+        if (d.completed) return;
+        const nextPt = d.points[d.connectedIndex];
+        if (!nextPt) return;
+        const dist = Math.hypot(pos.x - nextPt.x, pos.y - nextPt.y);
+        if (dist <= (d.dotRadius || 33) + 14) {
+          d.connectedIndex += 1;
+          d.hintHighlight = false;
+          updateDotsStatus();
+
+          if (d.connectedIndex === d.count) {
+            d.completed = true;
+            d.isDragging = false;
+            const reveal = document.getElementById('dotsRevealCard');
+            if (reveal) reveal.classList.remove('hidden');
+            setEncouragement(
+              `連成咗「${d.figure.name}」啦！${pickRandom(GAME_CONFIG.praises)}`,
+              'celebrate'
+            );
+          } else {
+            setEncouragement(`連到 ${nextPt.num} 啦，繼續搵「${nextPt.num + 1}」。`);
+          }
+          drawDots();
+        }
+      }
+
+      canvas.onpointerdown = (e) => {
+        if (state.dots.completed) return;
+        canvas.setPointerCapture(e.pointerId);
+        state.dots.isDragging = true;
+        checkHitNextDot(getCanvasPos(e));
+      };
+
+      canvas.onpointermove = (e) => {
+        if (!state.dots.isDragging || state.dots.completed) return;
+        checkHitNextDot(getCanvasPos(e));
+      };
+
+      canvas.onpointerup = () => {
+        state.dots.isDragging = false;
+      };
+    }
+
+    function drawDots() {
+      const canvas = document.getElementById('dotsCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const d = state.dots;
+      const r = d.dotRadius || 33;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (d.connectedIndex > 1) {
+        ctx.save();
+        ctx.strokeStyle = '#286F6B';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        for (let i = 0; i < d.connectedIndex; i++) {
+          const pt = d.points[i];
+          if (i === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (d.completed && d.points.length > 1) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(40, 111, 107, 0.25)';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([8, 8]);
+        ctx.beginPath();
+        const last = d.points[d.points.length - 1];
+        const first = d.points[0];
+        ctx.moveTo(last.x, last.y);
+        ctx.lineTo(first.x, first.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      d.points.forEach((pt, idx) => {
+        const isDone = idx < d.connectedIndex;
+        const isNext = idx === d.connectedIndex && !d.completed;
+
+        if (isNext && d.hintHighlight) {
+          ctx.save();
+          ctx.strokeStyle = '#E09A26';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, r + 8, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        if (isDone) {
+          ctx.fillStyle = '#286F6B';
+        } else if (isNext) {
+          ctx.fillStyle = '#C94A38';
+        } else {
+          ctx.fillStyle = '#FFFFFF';
+        }
+        ctx.fill();
+
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = isDone ? '#286F6B' : isNext ? '#C94A38' : '#3C4640';
+        ctx.stroke();
+
+        ctx.fillStyle = isDone || isNext ? '#FFFFFF' : '#232A26';
+        ctx.font = 'bold 28px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(pt.num), pt.x, pt.y + 1);
+      });
+    }
+
+    /* 第 7 款：看圖找不同 */
+    function initSpotGame(body, actions) {
+      const cfg = {
+        easy: { cellCount: 4, diffCount: 1, colsClass: 'cols-2' },
+        medium: { cellCount: 6, diffCount: 2, colsClass: 'cols-3' },
+        hard: { cellCount: 6, diffCount: 3, colsClass: 'cols-3' }
+      }[state.difficulty];
+
+      const baseItems = shuffle(GAME_CONFIG.items).slice(0, cfg.cellCount + cfg.diffCount);
+      const leftItems = baseItems.slice(0, cfg.cellCount);
+      const rightItems = leftItems.map(it => ({ ...it }));
+      const diffIndices = new Set(shuffle(Array.from({ length: cfg.cellCount }, (_, i) => i)).slice(0, cfg.diffCount));
+
+      let extraIdx = cfg.cellCount;
+      diffIndices.forEach(idx => {
+        rightItems[idx] = { ...baseItems[extraIdx] };
+        extraIdx += 1;
+      });
+
+      state.spot = {
+        cellCount: cfg.cellCount,
+        diffCount: cfg.diffCount,
+        leftItems,
+        rightItems,
+        diffIndices,
+        foundIndices: new Set()
+      };
+
+      document.getElementById('gameTitle').textContent = '🔎 看圖找不同';
+      document.getElementById('gameInstruction').textContent =
+        `對比左邊同右邊兩組圖案，搵出 ${cfg.diffCount} 個唔同嘅位置，喺右邊或左邊撳出嚟。`;
+      updateSpotStatus();
+      setEncouragement(`請搵出 ${cfg.diffCount} 處唔同嘅圖案，慢慢對比就可以。`);
+
+      const stage = document.createElement('div');
+      stage.className = 'spot-stage';
+
+      const boards = document.createElement('div');
+      boards.className = 'spot-boards';
+
+      const leftPanel = createSpotPanel('左邊圖案', leftItems, cfg.colsClass, 'left');
+      const rightPanel = createSpotPanel('右邊圖案（搵出唔同）', rightItems, cfg.colsClass, 'right');
+
+      boards.appendChild(leftPanel);
+      boards.appendChild(rightPanel);
+      stage.appendChild(boards);
+      body.appendChild(stage);
+
+      const newBtn = document.createElement('button');
+      newBtn.className = 'btn btn-primary';
+      newBtn.type = 'button';
+      newBtn.textContent = '✨ 換一組新圖案';
+      newBtn.onclick = () => openGame('spot');
+      actions.appendChild(newBtn);
+    }
+
+    function createSpotPanel(titleText, items, colsClass, side) {
+      const panel = document.createElement('div');
+      panel.className = 'spot-panel';
+
+      const heading = document.createElement('div');
+      heading.className = 'spot-panel-title';
+      heading.textContent = titleText;
+      panel.appendChild(heading);
+
+      const grid = document.createElement('div');
+      grid.className = `spot-grid ${colsClass}`;
+      grid.dataset.side = side;
+
+      items.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'spot-cell';
+        btn.dataset.idx = String(idx);
+        btn.innerHTML = `<span class="spot-emoji">${item.emoji}</span><span class="spot-name">${item.name}</span>`;
+        btn.onclick = () => handleSpotClick(idx, btn);
+        grid.appendChild(btn);
+      });
+
+      panel.appendChild(grid);
+      return panel;
+    }
+
+    function updateSpotStatus() {
+      document.getElementById('gameStatusPill').textContent =
+        `已搵出：${state.spot.foundIndices.size} / ${state.spot.diffCount} 處不同`;
+    }
+
+    function handleSpotClick(idx, clickedBtn) {
+      const sp = state.spot;
+      if (sp.foundIndices.size === sp.diffCount) return;
+
+      if (sp.diffIndices.has(idx)) {
+        if (sp.foundIndices.has(idx)) {
+          setEncouragement('呢一處已經搵到啦，繼續搵其他唔同嘅圖案。');
+          return;
+        }
+        sp.foundIndices.add(idx);
+        updateSpotStatus();
+
+        document.querySelectorAll(`.spot-cell[data-idx="${idx}"]`).forEach(el => {
+          el.classList.add('found');
+        });
+
+        const leftName = sp.leftItems[idx].name;
+        const rightName = sp.rightItems[idx].name;
+
+        if (sp.foundIndices.size === sp.diffCount) {
+          setEncouragement(
+            `好眼力！全部 ${sp.diffCount} 處不同都搵晒出嚟啦！${pickRandom(GAME_CONFIG.praises)}`,
+            'celebrate'
+          );
+        } else {
+          setEncouragement(
+            `搵到啦！左邊係「${leftName}」，右邊係「${rightName}」，仲有 ${sp.diffCount - sp.foundIndices.size} 處。`,
+            'celebrate'
+          );
+        }
+      } else {
+        clickedBtn.classList.add('missed-flash');
+        setTimeout(() => clickedBtn.classList.remove('missed-flash'), 450);
+        setEncouragement('呢格左右兩邊係一樣嘅，再仔細對比其他格睇吓。', 'gentle');
+      }
+    }
+
+    /* 第 8 款：五關記憶與對位挑戰 */
+    function generateBalancedSuitPattern() {
+      const base = [
+        1, 1, 1, 1, 1, 1,
+        2, 2, 2, 2, 2, 2,
+        0, 0, 0, 0
+      ];
+      return shuffle(base);
+    }
+
+    function initOtGame(body, actions) {
+      const digits = Array.from({ length: 3 }, () => String(Math.floor(Math.random() * 10))).join('');
+      const suitPattern = generateBalancedSuitPattern();
+
+      state.ot = {
+        stageIndex: 0,
+        phoneDigits: digits,
+        phoneInput: '',
+        phonePhase: 'memorize',
+        phoneTimer: null,
+        foodTargets: [],
+        foodGrid: [],
+        foodPhase: 'memorize',
+        foodPicked: new Set(),
+        suitPattern,
+        suitUser: Array(16).fill(0),
+        suitChecked: false
+      };
+
+      renderOtStage(body, actions);
+    }
+
+    function renderOtStage(body, actions) {
+      if (state.ot.phoneTimer) {
+        clearTimeout(state.ot.phoneTimer);
+        state.ot.phoneTimer = null;
+      }
+      body.innerHTML = '';
+      actions.innerHTML = '';
+
+      const ot = state.ot;
+      const stageNames = [
+        '1. 3位數電話',
+        '2. 2食物→9格',
+        '3. 3食物→12格',
+        '4. 4食物→16格',
+        '5. 16格複製花色'
+      ];
+
+      document.getElementById('gameTitle').textContent = '🧠 五關記憶與對位挑戰';
+      document.getElementById('gameStatusPill').textContent = `關卡：${ot.stageIndex + 1} / 5`;
+
+      const stage = document.createElement('div');
+      stage.className = 'ot-stage';
+
+      const stepper = document.createElement('div');
+      stepper.className = 'ot-stepper';
+      stageNames.forEach((label, idx) => {
+        const pill = document.createElement('span');
+        pill.className = 'ot-step-pill';
+        if (idx < ot.stageIndex) pill.classList.add('done');
+        if (idx === ot.stageIndex) pill.classList.add('active');
+        pill.textContent = label;
+        stepper.appendChild(pill);
+      });
+      stage.appendChild(stepper);
+
+      const content = document.createElement('div');
+      content.id = 'otStageContent';
+      content.style.width = '100%';
+      content.style.display = 'flex';
+      content.style.flexDirection = 'column';
+      content.style.alignItems = 'center';
+      content.style.gap = '18px';
+      stage.appendChild(content);
+      body.appendChild(stage);
+
+      if (ot.stageIndex === 0) {
+        renderOtPhoneStage(content, actions);
+      } else if (ot.stageIndex >= 1 && ot.stageIndex <= 3) {
+        const foodCount = ot.stageIndex + 1;
+        const gridSize = foodCount === 2 ? 9 : foodCount === 3 ? 12 : 16;
+        renderOtFoodStage(content, actions, foodCount, gridSize);
+      } else {
+        renderOtSuitCopyStage(content, actions);
+      }
+    }
+
+    function renderOtPhoneStage(content, actions) {
+      const ot = state.ot;
+      content.innerHTML = '';
+      actions.innerHTML = '';
+      document.getElementById('gameInstruction').textContent =
+        '第 1 步：先記住下面 3 個電話數字，之後再喺數字鍵盤撳返出嚟。';
+
+      if (ot.phonePhase === 'memorize') {
+        setEncouragement('請留心記住呢 3 個數字，記熟之後撳「我記住啦，開始輸入」。');
+
+        const box = document.createElement('div');
+        box.className = 'ot-phone-display';
+        box.innerHTML = `<div style="font-size:19px;font-weight:700;color:#4B6596;margin-bottom:6px;">請記住呢 3 個數字</div><div class="ot-phone-digits">${ot.phoneDigits}</div>`;
+        content.appendChild(box);
+
+        const readyBtn = document.createElement('button');
+        readyBtn.className = 'btn btn-primary';
+        readyBtn.type = 'button';
+        readyBtn.textContent = '✍️ 我記住啦，開始輸入';
+        readyBtn.onclick = () => {
+          ot.phonePhase = 'input';
+          ot.phoneInput = '';
+          renderOtPhoneStage(content, actions);
+        };
+        actions.appendChild(readyBtn);
+        return;
+      }
+
+      setEncouragement('請撳返啱啱記低嘅 3 個數字。');
+
+      const display = document.createElement('div');
+      display.className = 'ot-phone-display';
+      const shown = ot.phoneInput.padEnd(3, '・');
+      display.innerHTML = `<div style="font-size:19px;font-weight:700;color:#4B6596;margin-bottom:6px;">你輸入嘅數字</div><div class="ot-phone-digits">${shown}</div>`;
+      content.appendChild(display);
+
+      const keypad = document.createElement('div');
+      keypad.className = 'ot-keypad';
+      ['1', '2', '3', '4', '5', '6', '7', '8', '9', '清除', '0', '退格'].forEach(key => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ot-key-btn';
+        btn.textContent = key;
+        if (key === '清除' || key === '退格') btn.style.fontSize = '22px';
+
+        btn.onclick = () => {
+          if (key === '清除') {
+            ot.phoneInput = '';
+            renderOtPhoneStage(content, actions);
+            return;
+          }
+          if (key === '退格') {
+            ot.phoneInput = ot.phoneInput.slice(0, -1);
+            renderOtPhoneStage(content, actions);
+            return;
+          }
+          if (ot.phoneInput.length < 3) {
+            ot.phoneInput += key;
+          }
+
+          if (ot.phoneInput.length === 3) {
+            if (ot.phoneInput === ot.phoneDigits) {
+              setEncouragement(
+                `啱晒！電話數字就係 ${ot.phoneDigits}！${pickRandom(GAME_CONFIG.praises)}`,
+                'celebrate'
+              );
+              renderOtPhoneStage(content, actions);
+              actions.innerHTML = '';
+              const nextBtn = document.createElement('button');
+              nextBtn.className = 'btn btn-primary';
+              nextBtn.type = 'button';
+              nextBtn.textContent = '下一關：認 2 個食物 ➡️';
+              nextBtn.onclick = () => {
+                ot.stageIndex = 1;
+                ot.foodTargets = [];
+                ot.foodGrid = [];
+                renderOtStage(document.getElementById('gameBody'), document.getElementById('gameActions'));
+              };
+              actions.appendChild(nextBtn);
+              return;
+            } else {
+              const wrongAttempt = ot.phoneInput;
+              ot.phoneInput = '';
+              renderOtPhoneStage(content, actions);
+              setEncouragement(
+                `今次輸入咗「${wrongAttempt}」，唔緊要，可以再睇一次數字或者重新輸入。`,
+                'gentle'
+              );
+              return;
+            }
+          }
+          renderOtPhoneStage(content, actions);
+        };
+        keypad.appendChild(btn);
+      });
+      content.appendChild(keypad);
+
+      const peekBtn = document.createElement('button');
+      peekBtn.className = 'btn btn-secondary';
+      peekBtn.type = 'button';
+      peekBtn.textContent = '👁️ 再睇一次 3 個數字';
+      peekBtn.onclick = () => {
+        ot.phonePhase = 'memorize';
+        ot.phoneInput = '';
+        renderOtPhoneStage(content, actions);
+      };
+      actions.appendChild(peekBtn);
+    }
+
+    function renderOtFoodStage(content, actions, foodCount, gridSize) {
+      const ot = state.ot;
+      content.innerHTML = '';
+      actions.innerHTML = '';
+
+      if (ot.foodTargets.length !== foodCount || ot.foodGrid.length !== gridSize) {
+        const picked = shuffle(GAME_CONFIG.foodItems).slice(0, gridSize);
+        ot.foodTargets = picked.slice(0, foodCount);
+        ot.foodGrid = shuffle(picked);
+        ot.foodPhase = 'memorize';
+        ot.foodPicked = new Set();
+      }
+
+      document.getElementById('gameInstruction').textContent =
+        `先認住 ${foodCount} 款食物，之後再喺 ${gridSize} 格入面揀返啱啱見過嘅食物。`;
+
+      if (ot.foodPhase === 'memorize') {
+        setEncouragement(`請記住下面 ${foodCount} 款食物，記好之後撳「記住啦，去 ${gridSize} 格揀」。`);
+
+        const strip = document.createElement('div');
+        strip.className = 'ot-memorize-strip';
+        ot.foodTargets.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'ot-mem-item';
+          card.innerHTML = `<span class="ot-emoji">${item.emoji}</span><div class="ot-label">${item.name}</div>`;
+          strip.appendChild(card);
+        });
+        content.appendChild(strip);
+
+        const goBtn = document.createElement('button');
+        goBtn.className = 'btn btn-primary';
+        goBtn.type = 'button';
+        goBtn.textContent = `✅ 記住啦，去 ${gridSize} 格揀`;
+        goBtn.onclick = () => {
+          ot.foodPhase = 'recall';
+          ot.foodPicked = new Set();
+          renderOtFoodStage(content, actions, foodCount, gridSize);
+        };
+        actions.appendChild(goBtn);
+        return;
+      }
+
+      setEncouragement(
+        `請喺 ${gridSize} 格入面揀返啱啱記住嘅 ${foodCount} 款食物（已揀 ${ot.foodPicked.size} / ${foodCount}）。`
+      );
+
+      const targetIds = new Set(ot.foodTargets.map(x => x.id));
+      const grid = document.createElement('div');
+      grid.className = 'ot-recall-grid ' + (gridSize === 9 ? 'cols-3' : 'cols-4');
+
+      ot.foodGrid.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ot-recall-card';
+        if (ot.foodPicked.has(item.id)) {
+          btn.classList.add('picked');
+        }
+        btn.innerHTML = `<span class="ot-emoji">${item.emoji}</span><span class="ot-label">${item.name}</span>`;
+
+        btn.onclick = () => {
+          if (ot.foodPicked.size === foodCount || ot.foodPicked.has(item.id)) return;
+          if (targetIds.has(item.id)) {
+            ot.foodPicked.add(item.id);
+            btn.classList.add('picked');
+            if (ot.foodPicked.size === foodCount) {
+              setEncouragement(
+                `啱晒！全部 ${foodCount} 款食物都搵返出嚟啦！${pickRandom(GAME_CONFIG.praises)}`,
+                'celebrate'
+              );
+              actions.innerHTML = '';
+              const nextBtn = document.createElement('button');
+              nextBtn.className = 'btn btn-primary';
+              nextBtn.type = 'button';
+              nextBtn.textContent = ot.stageIndex < 3
+                ? `下一關：認 ${foodCount + 1} 個食物 ➡️`
+                : '最後一關：16 格複製花色 ➡️';
+              nextBtn.onclick = () => {
+                ot.stageIndex += 1;
+                ot.foodTargets = [];
+                ot.foodGrid = [];
+                renderOtStage(document.getElementById('gameBody'), document.getElementById('gameActions'));
+              };
+              actions.appendChild(nextBtn);
+            } else {
+              setEncouragement(
+                `搵啱咗「${item.name}」（已揀 ${ot.foodPicked.size} / ${foodCount}），繼續搵其餘嘅。`,
+                'celebrate'
+              );
+            }
+          } else {
+            btn.classList.remove('wrong-pick');
+            void btn.offsetWidth;
+            btn.classList.add('wrong-pick');
+            setEncouragement(`呢款「${item.name}」唔係啱啱記嗰幾款之一，再諗諗睇。`, 'gentle');
+          }
+        };
+        grid.appendChild(btn);
+      });
+
+      content.appendChild(grid);
+
+      const clearPickBtn = document.createElement('button');
+      clearPickBtn.className = 'btn btn-secondary';
+      clearPickBtn.type = 'button';
+      clearPickBtn.textContent = '↩️ 重新揀過';
+      clearPickBtn.onclick = () => {
+        ot.foodPicked = new Set();
+        renderOtFoodStage(content, actions, foodCount, gridSize);
+      };
+
+      const backMemBtn = document.createElement('button');
+      backMemBtn.className = 'btn btn-secondary';
+      backMemBtn.type = 'button';
+      backMemBtn.textContent = '👁️ 再睇一次食物';
+      backMemBtn.onclick = () => {
+        ot.foodPhase = 'memorize';
+        ot.foodPicked = new Set();
+        renderOtFoodStage(content, actions, foodCount, gridSize);
+      };
+
+      actions.appendChild(clearPickBtn);
+      actions.appendChild(backMemBtn);
+    }
+
+    function suitSymbol(val) {
+      if (val === 1) return '♥';
+      if (val === 2) return '♠';
+      return '·';
+    }
+
+    function suitClass(val) {
+      if (val === 1) return 'heart';
+      if (val === 2) return 'spade';
+      return 'empty';
+    }
+
+    function renderSuitCopyBoard(rightGrid) {
+      const ot = state.ot;
+      rightGrid.innerHTML = '';
+
+      ot.suitUser.forEach((val, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `ot-suit-cell editable ${suitClass(val)}`;
+        btn.textContent = suitSymbol(val);
+        btn.setAttribute('aria-label', `第 ${idx + 1} 格，目前為${val === 1 ? '紅心' : val === 2 ? '葵扇' : '空白'}`);
+
+        if (ot.suitChecked) {
+          if (val === ot.suitPattern[idx]) {
+            btn.style.outline = '3px solid #3E6B52';
+          } else {
+            btn.style.outline = '3px solid #C97A2B';
+          }
+        }
+
+        btn.onclick = () => {
+          ot.suitChecked = false;
+          ot.suitUser[idx] = (ot.suitUser[idx] + 1) % 3;
+          renderSuitCopyBoard(rightGrid);
+        };
+        rightGrid.appendChild(btn);
+      });
+    }
+
+    function renderOtSuitCopyStage(content, actions) {
+      const ot = state.ot;
+      content.innerHTML = '';
+      actions.innerHTML = '';
+
+      document.getElementById('gameInstruction').textContent =
+        '睇住左邊 16 格嘅紅心（♥）同葵扇（♠），喺右邊逐格撳出嚟複製：撳 1 下紅心、撳 2 下葵扇、撳 3 下變冇嘢。';
+      setEncouragement('右邊每一格：撳一下紅心（♥）、撳多下葵扇（♠）、再撳多下變冇嘢。');
+
+      const wrap = document.createElement('div');
+      wrap.className = 'ot-copy-wrap';
+
+      const leftBox = document.createElement('div');
+      leftBox.className = 'ot-copy-box';
+      const leftHeading = document.createElement('div');
+      leftHeading.className = 'ot-copy-heading';
+      leftHeading.textContent = '左邊：題目花色（16 格）';
+      leftBox.appendChild(leftHeading);
+
+      const leftGrid = document.createElement('div');
+      leftGrid.className = 'ot-suit-grid';
+      ot.suitPattern.forEach(val => {
+        const cell = document.createElement('div');
+        cell.className = `ot-suit-cell ${suitClass(val)}`;
+        cell.textContent = suitSymbol(val);
+        leftGrid.appendChild(cell);
+      });
+      leftBox.appendChild(leftGrid);
+
+      const leftLegend = document.createElement('div');
+      leftLegend.className = 'ot-suit-legend';
+      leftLegend.textContent = '照住左邊排位去右邊填';
+      leftBox.appendChild(leftLegend);
+
+      const rightBox = document.createElement('div');
+      rightBox.className = 'ot-copy-box';
+      const rightHeading = document.createElement('div');
+      rightHeading.className = 'ot-copy-heading';
+      rightHeading.textContent = '右邊：請喺度按按按複製';
+      rightBox.appendChild(rightHeading);
+
+      const rightGrid = document.createElement('div');
+      rightGrid.className = 'ot-suit-grid';
+      renderSuitCopyBoard(rightGrid);
+      rightBox.appendChild(rightGrid);
+
+      const rightLegend = document.createElement('div');
+      rightLegend.className = 'ot-suit-legend';
+      rightLegend.textContent = '撳 1 下：♥ 紅心 ｜ 撳 2 下：♠ 葵扇 ｜ 撳 3 下：空白';
+      rightBox.appendChild(rightLegend);
+
+      wrap.appendChild(leftBox);
+      wrap.appendChild(rightBox);
+      content.appendChild(wrap);
+
+      const checkBtn = document.createElement('button');
+      checkBtn.className = 'btn btn-primary';
+      checkBtn.type = 'button';
+      checkBtn.textContent = '✔️ 檢查啱唔啱';
+      checkBtn.onclick = () => {
+        ot.suitChecked = true;
+        renderSuitCopyBoard(rightGrid);
+        let matched = 0;
+        for (let i = 0; i < 16; i++) {
+          if (ot.suitUser[i] === ot.suitPattern[i]) matched += 1;
+        }
+        if (matched === 16) {
+          setEncouragement('嘩，16 格紅心同葵扇全部複製啱晒！好叻呀！', 'celebrate');
+        } else {
+          setEncouragement(
+            `而家有 ${matched} / 16 格同左邊一樣（橙框代表未啱），可以對住左邊再調整埋其餘幾格。`,
+            'gentle'
+          );
+        }
+      };
+
+      const clearSuitBtn = document.createElement('button');
+      clearSuitBtn.className = 'btn btn-secondary';
+      clearSuitBtn.type = 'button';
+      clearSuitBtn.textContent = '↩️ 清空右邊重填';
+      clearSuitBtn.onclick = () => {
+        ot.suitChecked = false;
+        ot.suitUser = Array(16).fill(0);
+        renderSuitCopyBoard(rightGrid);
+        setEncouragement('已經清空右邊 16 格，可以重新撳出嚟複製。');
+      };
+
+      const newSetBtn = document.createElement('button');
+      newSetBtn.className = 'btn btn-warm';
+      newSetBtn.type = 'button';
+      newSetBtn.textContent = '🔄 換一組新花色';
+      newSetBtn.onclick = () => {
+        ot.suitPattern = generateBalancedSuitPattern();
+        ot.suitUser = Array(16).fill(0);
+        ot.suitChecked = false;
+        renderOtSuitCopyStage(content, actions);
+      };
+
+      actions.appendChild(checkBtn);
+      actions.appendChild(clearSuitBtn);
+      actions.appendChild(newSetBtn);
+    }
+
+    document.getElementById('currentDiffSummary').textContent = GAME_CONFIG.difficultyMeta.easy.summary;
+  </script>
+</body>
+</html>
